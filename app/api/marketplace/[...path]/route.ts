@@ -1,3 +1,4 @@
+import {importedMachines,updateImportedSchedule,importedEnquiry} from '@/backend/imported-inventory';
 import {NextRequest,NextResponse} from 'next/server';
 import {timingSafeEqual} from 'node:crypto';
 import {sendListingNotifications,retryListingNotifications} from '@/backend/publication-email';
@@ -71,6 +72,8 @@ async function handle(req:NextRequest,ctx:{params:Promise<{path:string[]}>}){
         return res;
       }
       const actor=await requirePortalPin(service,portalToken);
+      if(method==='GET'&&key==='operator/imports')return response({machines:await importedMachines(service),enquiries:await service.db.all('SELECT * FROM imported_enquiries ORDER BY created_at DESC')});
+      if(method==='PATCH'&&path.length===3&&path[1]==='imports')return response(await updateImportedSchedule(service,actor,path[2],await json(req)));
       if(method==='GET'&&key==='operator/listings')return response({listings:await service.listingsForOperators(actor),wordpress:await wordpressInventory(service),notifications:await service.notificationsForOperators(actor),content:await siteContent(service)});
        if(method==='POST'&&path.length===3&&path[1]==='approve'){
          await service.rate('portal-approve:'+actor.id,20);
@@ -103,7 +106,7 @@ async function handle(req:NextRequest,ctx:{params:Promise<{path:string[]}>}){
         try{user=await requirePortalPin(service,portalToken);operatorAccess=true;}catch(e){if(!(e instanceof ApiError))throw e;}
       }
       const data=await service.photo(path[1],user,operatorAccess);return new NextResponse(new Uint8Array(data),{headers:{'Content-Type':'image/webp','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});}
-    if(method==='POST'&&path[0]==='enquiries'&&path.length===2){await service.rate('enquiry-global',100);const data=await json(req);await service.rate('enquiry:'+String(data.email).toLowerCase(),5);return response(await service.enquire(path[1],data),201);}
+    if(method==='POST'&&path[0]==='enquiries'&&path.length===2){await service.rate('enquiry-global',100);const data=await json(req);await service.rate('enquiry:'+String(data.email).toLowerCase(),5);return response(path[1].startsWith('import-')?await importedEnquiry(service,path[1].slice(7),data):await service.enquire(path[1],data),201);}
     if(method==='POST'&&key==='contact'){await service.rate('contact-global',50);const data=await json(req);await service.rate('contact:'+String(data.email).toLowerCase(),5);return response(await service.contact(data),201);}
     const user=await service.user(token);
     if(method==='GET'&&key==='account')return response({user,listings:await service.mine(user),enquiries:await service.inbox(user)});

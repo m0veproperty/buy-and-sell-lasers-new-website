@@ -55,7 +55,7 @@ function MachineRow({machine,onSave}:{machine:WordPressMachine;onSave:(classific
       {contact.package&&<small className="portal-contact">{contact.package}</small>}
       {contact.expires&&<small className="portal-contact">Ends {contact.expires}</small>}</>:<small>—</small>}</td>
     <td><details><summary>Details</summary>
-      <p>Plugin status · {machine.pluginStatus??'Unknown'}<br/>Payment status · {machine.paymentStatus??'Unknown'}</p>
+      <div className="portal-media-gallery">{machine.images?.map(src=><a key={src} href={src} target="_blank" rel="noreferrer"><img src={src} alt={machine.title} loading="lazy"/></a>)}</div><p style={{whiteSpace:'pre-wrap'}}>{machine.description||'No description was supplied in the source listing.'}</p>{machine.sourceUrl&&<p><a href={machine.sourceUrl}>Original product listing ↗</a></p>}<p>Plugin status · {machine.pluginStatus??'Unknown'}<br/>Payment status · {machine.paymentStatus??'Unknown'}</p>
       <p><a href={'https://buyandselllasers.com/wp-admin/post.php?action=edit&post='+machine.id}>Open in WordPress <ExternalLink size={13}/></a></p>
       {example&&<p><a href={example.path}>New-site catalogue entry</a></p>}
       <form onSubmit={submit}>

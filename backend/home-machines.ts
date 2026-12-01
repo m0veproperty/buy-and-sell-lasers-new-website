@@ -1,3 +1,4 @@
+import {importedMachines} from './imported-inventory.ts';
 import type {Marketplace} from './service.ts';
 import {wordpressInventory} from './operator-inventory.ts';
 import {listings,origin} from '../lib/listings.ts';
@@ -32,6 +33,7 @@ export async function homeMachines(service:Marketplace):Promise<HomeMachine[]>{
     href:'/equipment/'+item.id,description:item.data.condition,featured:true,
     manufacturer:item.data.make,condition:item.data.conditionGrade||'Not stated'
   }));
-  return [...current,...legacy.sort((a,b)=>Number(b.spotlight==='aw3')-Number(a.spotlight==='aw3')||
+  const imported:HomeMachine[]=(await importedMachines(service)).filter(r=>r.state==='published').map(r=>({id:'import-'+r.id,title:r.title,category:[r.category],year:'',price:Number(r.price),image:r.images[0],href:'/machines/'+r.id,description:r.description,featured:true,manufacturer:r.brand||'Not stated',condition:'Used'}));
+  return [...imported,...current,...legacy.sort((a,b)=>Number(b.spotlight==='aw3')-Number(a.spotlight==='aw3')||
     Number(Boolean(b.spotlight))-Number(Boolean(a.spotlight))||Number(b.year)-Number(a.year))];
 }
