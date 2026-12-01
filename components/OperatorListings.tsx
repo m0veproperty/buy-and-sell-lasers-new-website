@@ -2,6 +2,7 @@
 
 import {useEffect,useState,type FormEvent} from 'react';
 import {Boxes, ExternalLink, FileText, LayoutGrid, Mail, Newspaper, ShieldCheck} from 'lucide-react';
+import ImportedInventory from './ImportedInventory';
 import WordPressInventory from './WordPressInventory';
 import PortalThumbnail from './PortalThumbnail';
 import SiteContent from './SiteContent';
@@ -27,7 +28,7 @@ type Notification = {listing_id:string;kind:'approval_request'|'listing_live';re
 type View='inventory'|'new-site'|'emails'|'pages'|'posts';
 const views:View[]=['inventory','new-site','emails','pages','posts'];
 const headings:Record<View,{title:string;description:string}>={
-  inventory:{title:'Machine inventory',description:'Review the WordPress machine snapshot and listing details.'},
+  inventory:{title:'Machine inventory',description:'Review imported equipment, publication schedules and existing listings.'},
   'new-site':{title:'New-site listings',description:'Review paid listings awaiting approval and listings already live.'},
   emails:{title:'Automated emails',description:'View messages prepared and sent for paid listings.'},
   pages:{title:'Website pages',description:'Browse the pages and live listings published on this website.'},
@@ -142,7 +143,7 @@ export default function OperatorListings(){
       </section>}
       {!result&&!error&&!needsPin&&!locked&&<p role="status">Loading portal…</p>}
       {result&&<>
-        {view==='inventory'&&<WordPressInventory inventory={result.wordpress}/>}
+        {view==='inventory'&&<><ImportedInventory/><WordPressInventory inventory={result.wordpress}/></>}
         {view==='new-site'&&<section className="portal-panel">
           <h2>New-site listings</h2>
           {result.listings.length===0&&<p>No listings are live or on payment hold.</p>}

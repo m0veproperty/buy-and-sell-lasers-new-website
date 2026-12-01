@@ -1,3 +1,4 @@
+import legacyDetails from '../lib/legacy-machine-details.json';
 import {ApiError,Marketplace,text,type User} from './service.ts';
 import {categoriesForWordPress,conditionForWordPress,manufacturerForWordPress,type EquipmentCategory} from '../lib/equipment-taxonomy.ts';
 
@@ -14,6 +15,9 @@ export type WordPressMachine = {
   classification:Classification;
   note:string;
   image?:string;
+  images?:string[];
+  description?:string;
+  sourceUrl?:string;
   contact?:ListingContact;
   categories:EquipmentCategory[];
   manufacturer:string;
@@ -38,7 +42,7 @@ export async function wordpressInventory(service:Marketplace,{includeContacts=tr
   return {...inventory,machines:inventory.machines.map(machine=>{
     const classification=byId.get(machine.id)?.label??(machine.source==='laser_market_form'?'genuine':'demo');
     return {
-      ...machine,classification,
+      ...machine,...(legacyDetails as Record<string,{description:string;images:string[];sourceUrl:string}>)[String(machine.id)],classification,
       categories:categoriesForWordPress(machine.id,machine.title),
       manufacturer:manufacturerForWordPress(machine.title),
       conditionGrade:conditionForWordPress(machine.title),
