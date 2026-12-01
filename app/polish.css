@@ -1,4 +1,4 @@
-.homepage-refresh .laser-experience.split-experience .wire-sculpture{inset:-45px 12% 190px}
+.homepage-refresh .laser-experience.split-experience .wire-sculpture{inset:calc(2svh - (2svh + 45px)*var(--expansion)) 12% calc(68px + 122px*var(--expansion))}
 .wire-caption{z-index:2;bottom:86px}
 .equipment-menu{position:relative}
 .equipment-trigger{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:12px 0;font:inherit;color:inherit;position:relative;z-index:2}
@@ -16,5 +16,5 @@ details[open]::details-content{animation:disclosure-in .3s ease both}
 @keyframes disclosure-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 .action,.text-link{transition:transform .25s,background .25s,box-shadow .25s}.action:hover{transform:translateY(-2px);box-shadow:0 8px 22px #17345b1c}
 @media(max-width:800px){.equipment-panel{width:min(540px,calc(100vw - 44px));left:0}.equipment-backdrop{inset:78px 0 0}.nav.open{animation:disclosure-in .3s ease}.equipment-menu{width:100%}}
-@media(max-width:650px){.homepage-refresh .laser-experience.split-experience .wire-sculpture{inset:0 -10% 185px}.equipment-panel{position:relative;top:0;width:100%;padding:12px;display:none}.is-open .equipment-panel{display:block}.equipment-menu-grid{grid-template-columns:1fr 1fr}.equipment-menu-grid a{font-size:10px!important;gap:6px}.equipment-menu-grid img{width:36px;height:36px}.equipment-menu-grid a>svg{display:none}.equipment-backdrop{z-index:-1}.wire-caption h2{font-size:24px}}
+@media(max-width:650px){.homepage-refresh .laser-experience.split-experience .wire-sculpture{inset:calc(30px*(1 - var(--expansion))) -10% calc(165px + 20px*var(--expansion))}.equipment-panel{position:relative;top:0;width:100%;padding:12px;display:none}.is-open .equipment-panel{display:block}.equipment-menu-grid{grid-template-columns:1fr 1fr}.equipment-menu-grid a{font-size:10px!important;gap:6px}.equipment-menu-grid img{width:36px;height:36px}.equipment-menu-grid a>svg{display:none}.equipment-backdrop{z-index:-1}.wire-caption h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.equipment-panel,.equipment-backdrop,.equipment-trigger svg,details::details-content,.action,.text-link,.equipment-menu-grid a{transition:none!important;animation:none!important}.nav.open{animation:none!important}}
