@@ -4,6 +4,7 @@ import {dirname,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const schema=`
+ CREATE TABLE IF NOT EXISTS enquiry_replies(enquiry_key TEXT PRIMARY KEY,replied_at INTEGER NOT NULL,operator_id TEXT NOT NULL REFERENCES users(id));
  CREATE TABLE IF NOT EXISTS managed_enquiries(id TEXT PRIMARY KEY,listing_id TEXT NOT NULL,title TEXT NOT NULL,url TEXT NOT NULL,name TEXT NOT NULL,email TEXT NOT NULL,message TEXT NOT NULL,created_at INTEGER NOT NULL,sent_at INTEGER,provider_id TEXT);
  CREATE TABLE IF NOT EXISTS imported_schedules(id TEXT PRIMARY KEY,planned_publication TEXT NOT NULL,enabled INTEGER NOT NULL,updated_at INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS imported_enquiries(id INTEGER PRIMARY KEY AUTOINCREMENT,listing_id TEXT NOT NULL,name TEXT NOT NULL,email TEXT NOT NULL,message TEXT NOT NULL,created_at INTEGER NOT NULL);

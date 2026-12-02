@@ -2,6 +2,7 @@
 
 import {useEffect,useState,type FormEvent} from 'react';
 import {Boxes, ExternalLink, FileText, LayoutGrid, Mail, Newspaper, ShieldCheck} from 'lucide-react';
+import PortalEnquiries from './PortalEnquiries';
 import ImportedInventory from './ImportedInventory';
 import WordPressInventory from './WordPressInventory';
 import PortalThumbnail from './PortalThumbnail';
@@ -26,9 +27,10 @@ type OperatorListing = {
 type Inventory = {capturedAt:string;machines:WordPressMachine[]};
 type Notification = {listing_id:string;kind:'approval_request'|'listing_live';recipient:string;subject:string;body:string;sent_at:number|null};
 type ManagedEnquiry={id:string;title:string;url:string;name:string;email:string;message:string;sent_at:number|null};
-type View='inventory'|'new-site'|'emails'|'pages'|'posts';
-const views:View[]=['inventory','new-site','emails','pages','posts'];
+type View='enquiries'|'inventory'|'new-site'|'emails'|'pages'|'posts';
+const views:View[]=['enquiries','inventory','new-site','emails','pages','posts'];
 const headings:Record<View,{title:string;description:string}>={
+  enquiries:{title:'Enquiries',description:'Review buyer messages, open the related machine and track which enquiries have been replied to.'},
   inventory:{title:'Machine inventory',description:'Review imported equipment, publication schedules and existing listings.'},
   'new-site':{title:'New-site listings',description:'Review paid listings awaiting approval and listings already live.'},
   emails:{title:'Automated emails',description:'View messages prepared and sent for paid listings.'},
@@ -123,6 +125,7 @@ export default function OperatorListings(){
         <span className="portal-nav-label">Listings</span>
         <a href="#inventory" aria-current={view==='inventory'?'page':undefined}><LayoutGrid size={17}/> Machine inventory</a>
         <a href="#new-site" aria-current={view==='new-site'?'page':undefined}><ShieldCheck size={17}/> New-site listings</a>
+        <a href="#enquiries" aria-current={view==='enquiries'?'page':undefined}><Mail size={17}/> Enquiries</a>
         <a href="#emails" aria-current={view==='emails'?'page':undefined}><Mail size={17}/> Automated emails</a>
         <span className="portal-nav-label">Website</span>
         <a href="#pages" aria-current={view==='pages'?'page':undefined}><FileText size={17}/> Pages</a>
@@ -144,7 +147,8 @@ export default function OperatorListings(){
       </section>}
       {!result&&!error&&!needsPin&&!locked&&<p role="status">Loading portal…</p>}
       {result&&<>
-        {view==='inventory'&&<><section className="portal-panel"><h2>Buyer enquiries</h2><p>Notifications are sent to info@buyandselllasers.com.</p>{!result.enquiries?.length&&<p>No buyer enquiries yet.</p>}{result.enquiries?.map(enquiry=><details key={enquiry.id}><summary>{enquiry.title} · {enquiry.sent_at?'Email sent':'Email queued'}</summary><p>{enquiry.name} · <a href={'mailto:'+enquiry.email}>{enquiry.email}</a></p><p style={{whiteSpace:'pre-wrap'}}>{enquiry.message}</p><a href={enquiry.url}>View machine</a></details>)}</section><ImportedInventory/><WordPressInventory inventory={result.wordpress}/></>}
+        {view==='enquiries'&&<PortalEnquiries/>}
+        {view==='inventory'&&<><ImportedInventory/><WordPressInventory inventory={result.wordpress}/></>}
         {view==='new-site'&&<section className="portal-panel">
           <h2>New-site listings</h2>
           {result.listings.length===0&&<p>No listings are live or on payment hold.</p>}

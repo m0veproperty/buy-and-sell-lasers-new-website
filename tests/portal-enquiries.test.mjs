@@ -1,0 +1,22 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {openStore} from '../backend/store.ts';
+import {Marketplace} from '../backend/service.ts';
+import {portalEnquiries,markEnquiryReplied} from '../backend/portal-enquiries.ts';
+test('portal enquiries retain machine details, deduplicate imports and protect persistent reply status',async t=>{
+ const db=await openStore(':memory:'),s=new Marketplace(db);t.after(()=>db.close());
+ const user={id:'operator',email:'operator@example.invalid',name:'Operator'};
+ await db.run('INSERT INTO users VALUES(?,?,?,?,?)',user.id,user.email,user.name,'unused',1);
+ await db.run('INSERT INTO users VALUES(?,?,?,?,?)','other','other@example.invalid','Other','unused',1);
+ await db.run('INSERT INTO listing_operators VALUES(?)',user.id);
+ await db.run('INSERT INTO managed_enquiries(id,listing_id,title,url,name,email,message,created_at) VALUES(?,?,?,?,?,?,?,?)','test','import-267735669724','Machine name','/machines/267735669724','Buyer','buyer@example.invalid','Full buyer message',100);
+ await db.run('INSERT INTO imported_enquiries(listing_id,name,email,message,created_at) VALUES(?,?,?,?,?)','267735669724','Buyer','buyer@example.invalid','Full buyer message',100);
+ await db.run('INSERT INTO imported_enquiries(listing_id,name,email,message,created_at) VALUES(?,?,?,?,?)','257027427038','Earlier buyer','earlier@example.invalid','Earlier enquiry',50);
+ const rows=await portalEnquiries(s);assert.equal(rows.length,2);assert.equal(rows[0].title,'Machine name');assert.equal(rows[0].message,'Full buyer message');assert.equal(rows[0].repliedAt,null);
+ await assert.rejects(markEnquiryReplied(s,{id:'other'},'managed:test',{replied:true}),e=>e.status===403);
+ await markEnquiryReplied(s,user,'managed:test',{replied:true});const marked=(await portalEnquiries(new Marketplace(db)))[0].repliedAt;assert(marked);
+ await markEnquiryReplied(s,user,'managed:test',{replied:true});assert.equal((await portalEnquiries(s))[0].repliedAt,marked);
+ await markEnquiryReplied(s,user,'managed:test',{replied:false});assert.equal((await portalEnquiries(s))[0].repliedAt,null);
+ await assert.rejects(markEnquiryReplied(s,user,'managed:missing',{replied:true}),e=>e.status===404);
+ await assert.rejects(markEnquiryReplied(s,user,'managed:test',{replied:'yes'}),e=>e.status===400);
+});
