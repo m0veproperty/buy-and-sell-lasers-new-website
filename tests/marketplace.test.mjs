@@ -318,7 +318,7 @@ test('home machine groups follow published portal classifications and omit priva
   const machines=await homeMachines(service);
   assert.equal(machines.length,2);
   assert.equal(machines.find(machine=>machine.id==='wp-1').featured,true);
-  assert.equal(machines.find(machine=>machine.id==='wp-2').href,undefined);
+  assert.equal(machines.find(machine=>machine.id==='wp-2').href,'/inventory/2');
   assert.equal(machines.find(machine=>machine.id==='wp-2').price,null);
   assert.equal(machines.some(machine=>'contact' in machine||'note' in machine),false);
 });

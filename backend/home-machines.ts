@@ -1,7 +1,7 @@
 import {importedMachines} from './imported-inventory.ts';
 import type {Marketplace} from './service.ts';
 import {wordpressInventory} from './operator-inventory.ts';
-import {listings,origin} from '../lib/listings.ts';
+import {listings} from '../lib/listings.ts';
 import type {HomeMachine} from '../lib/home-machines.ts';
 import {sellerCategoryNames} from '../lib/equipment-taxonomy.ts';
 
@@ -19,8 +19,8 @@ export async function homeMachines(service:Marketplace):Promise<HomeMachine[]>{
       id:'wp-'+machine.id,title:example?example.brand+' '+example.name:machine.title,
       category:machine.categories,
       year:info?.year||example?.year||'',price:featured?(info?.price??example?.price??null):null,
-      image:example?'/images/'+example.image+'-small.webp':machine.image,
-      href:featured?(example?.path??origin+'/?post_type=product&p='+machine.id):undefined,
+      image:machine.images?.[0]??(example?'/images/'+example.image+'-small.webp':machine.image),
+      href:example?.path??'/inventory/'+machine.id,
       description:featured?example?.description:undefined,featured,
       spotlight:featured?example?.id:undefined,
       manufacturer:example?.brand??machine.manufacturer,

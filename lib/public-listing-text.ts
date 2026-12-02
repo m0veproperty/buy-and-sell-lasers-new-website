@@ -1,0 +1,2 @@
+/** Keep source attribution in the operator portal, not in public product copy. */
+export function publicListingText(value:string){return value.replace(/https?:\/\/(?:www\.)?buyandselllasers\.com[^\s)<>]*/gi,'').replace(/(?:Open|View|Read|Visit) (?:the )?(?:original|old|source) listing[^.!\n]*[.!]?/gi,'').replace(/Click the Message Now button to see listing details\./gi,'').replace(/\n{3,}/g,'\n\n').trim();}

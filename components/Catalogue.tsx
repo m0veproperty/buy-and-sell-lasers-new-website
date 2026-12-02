@@ -26,7 +26,7 @@ export default function Catalogue({category='All equipment',hideIntro=false}:{ca
   const [live,setLive]=useState<HomeMachine[]|null>(null),[liveError,setLiveError]=useState(false);
   useEffect(()=>{const controller=new AbortController();fetch('/api/marketplace/home-machines',{cache:'no-store',signal:controller.signal}).then(async response=>{
     if(!response.ok)throw new Error('Inventory unavailable');const machines=(await response.json() as {machines:HomeMachine[]}).machines;
-    if(!machines.length)throw new Error('Inventory unavailable');setLive(machines.filter(item=>item.featured&&!!item.href));
+    if(!machines.length)throw new Error('Inventory unavailable');setLive(machines.filter(item=>!!item.href));
   }).catch(()=>{if(!controller.signal.aborted)setLiveError(true);});return ()=>controller.abort();},[]);
   const inventory:Card[]=(live??listings.filter(item=>item.id!=='vcombo')).map(toCard);
   const pool=inventory.filter(item=>category==='All equipment'||item.categories.includes(category));

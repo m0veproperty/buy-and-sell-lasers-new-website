@@ -1,4 +1,4 @@
-import legacyDetails from '../lib/legacy-machine-details.json';
+import legacyDetails from '../lib/legacy-machine-details.json' with {type:'json'};
 import {ApiError,Marketplace,text,type User} from './service.ts';
 import {categoriesForWordPress,conditionForWordPress,manufacturerForWordPress,type EquipmentCategory} from '../lib/equipment-taxonomy.ts';
 

@@ -25,6 +25,7 @@ type OperatorListing = {
 };
 type Inventory = {capturedAt:string;machines:WordPressMachine[]};
 type Notification = {listing_id:string;kind:'approval_request'|'listing_live';recipient:string;subject:string;body:string;sent_at:number|null};
+type ManagedEnquiry={id:string;title:string;url:string;name:string;email:string;message:string;sent_at:number|null};
 type View='inventory'|'new-site'|'emails'|'pages'|'posts';
 const views:View[]=['inventory','new-site','emails','pages','posts'];
 const headings:Record<View,{title:string;description:string}>={
@@ -36,7 +37,7 @@ const headings:Record<View,{title:string;description:string}>={
 };
 
 export default function OperatorListings(){
-  const [result,setResult]=useState<{listings:OperatorListing[];wordpress:Inventory|null;notifications:Notification[];content:Content}|null>(null);
+  const [result,setResult]=useState<{listings:OperatorListing[];wordpress:Inventory|null;notifications:Notification[];enquiries:ManagedEnquiry[];content:Content}|null>(null);
   const [view,setView]=useState<View>('inventory');
   const [error,setError]=useState('');
   const [needsPin,setNeedsPin]=useState(false);
@@ -143,7 +144,7 @@ export default function OperatorListings(){
       </section>}
       {!result&&!error&&!needsPin&&!locked&&<p role="status">Loading portal…</p>}
       {result&&<>
-        {view==='inventory'&&<><ImportedInventory/><WordPressInventory inventory={result.wordpress}/></>}
+        {view==='inventory'&&<><section className="portal-panel"><h2>Buyer enquiries</h2><p>Notifications are sent to info@buyandselllasers.com.</p>{!result.enquiries?.length&&<p>No buyer enquiries yet.</p>}{result.enquiries?.map(enquiry=><details key={enquiry.id}><summary>{enquiry.title} · {enquiry.sent_at?'Email sent':'Email queued'}</summary><p>{enquiry.name} · <a href={'mailto:'+enquiry.email}>{enquiry.email}</a></p><p style={{whiteSpace:'pre-wrap'}}>{enquiry.message}</p><a href={enquiry.url}>View machine</a></details>)}</section><ImportedInventory/><WordPressInventory inventory={result.wordpress}/></>}
         {view==='new-site'&&<section className="portal-panel">
           <h2>New-site listings</h2>
           {result.listings.length===0&&<p>No listings are live or on payment hold.</p>}

@@ -1,0 +1,30 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {openStore} from '../backend/store.ts';
+import {Marketplace} from '../backend/service.ts';
+import {submitManagedEnquiry,retryManagedEnquiries} from '../backend/managed-enquiries.ts';
+import {publicListingText} from '../lib/public-listing-text.ts';
+
+test('private enquiries persist, address the team, retry safely and reject hidden listings',async t=>{
+ const db=await openStore(':memory:'),service=new Marketplace(db),originalFetch=global.fetch;
+ const keys=['RESEND_API_KEY','MARKETPLACE_EMAIL_FROM','MARKETPLACE_WORDPRESS_INVENTORY','APP_ORIGIN'];const prior=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
+ t.after(()=>{db.close();global.fetch=originalFetch;for(const key of keys){if(prior[key]===undefined)delete process.env[key];else process.env[key]=prior[key];}});
+ process.env.RESEND_API_KEY='test-key';process.env.MARKETPLACE_EMAIL_FROM='test@example.invalid';process.env.APP_ORIGIN='https://new.example.invalid';
+ process.env.MARKETPLACE_WORDPRESS_INVENTORY=JSON.stringify({capturedAt:'test',machines:[{id:5390,title:'Private machine',slug:'private-machine',status:'publish',source:null},{id:6767,title:'Draft machine',slug:'draft',status:'draft'},{id:10149,title:'Deleted machine',status:'publish'}]});
+ let fail=true;const messages=[];global.fetch=async (url,options)=>{assert.equal(url,'https://api.resend.com/emails');messages.push({body:JSON.parse(options.body),key:options.headers['Idempotency-Key']});return new Response(JSON.stringify(fail?{error:'temporary'}:{id:'email-test'}),{status:fail?503:200});};
+ const input={name:'Test Buyer',email:'buyer@example.invalid',message:'Please confirm the included handpieces.'};
+ const result=await submitManagedEnquiry(service,'wp-5390',input);
+ assert.equal((await db.get('SELECT * FROM managed_enquiries WHERE id=?',result.id)).sent_at,null);
+ assert.deepEqual(messages[0].body.to,['info@buyandselllasers.com']);assert.equal(messages[0].body.reply_to,input.email);
+ assert.match(messages[0].body.subject,/Private machine.*wp-5390/);assert.match(messages[0].body.text,/https:\/\/new.example.invalid\/inventory\/5390/);assert.match(messages[0].body.text,/included handpieces/);
+ fail=false;assert.equal((await retryManagedEnquiries(service)).sent,1);assert.equal(messages[0].key,messages[1].key);assert((await db.get('SELECT * FROM managed_enquiries WHERE id=?',result.id)).sent_at);
+ await retryManagedEnquiries(service);assert.equal(messages.length,2);
+ await assert.rejects(submitManagedEnquiry(service,'wp-6767',input),e=>e.status===404);await assert.rejects(submitManagedEnquiry(service,'wp-10149',input),e=>e.status===404);
+ await assert.rejects(submitManagedEnquiry(service,'wp-5390',{...input,email:'bad\r\nemail'}),e=>e.status===400);
+ await db.run('INSERT INTO imported_schedules VALUES(?,?,?,?)','267735669724','2099-12-05T09:00:00Z',1,Date.now());
+ await assert.rejects(submitManagedEnquiry(service,'import-267735669724',input),e=>e.status===404);
+ await db.run('UPDATE imported_schedules SET planned_publication=?','2020-01-01T00:00:00Z');
+ await submitManagedEnquiry(service,'import-267735669724',input);assert.equal((await db.all('SELECT * FROM imported_enquiries')).length,1);assert.match(messages.at(-1).body.text,/\/machines\/267735669724/);
+ await db.run('UPDATE imported_schedules SET enabled=0');await assert.rejects(submitManagedEnquiry(service,'import-267735669724',input),e=>e.status===404);
+});
+test('public product copy excludes legacy listing references',()=>{assert.equal(publicListingText('Machine details.\nView the original listing at https://buyandselllasers.com/product/test.\nService history available.'),'Machine details.\n\nService history available.');});

@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {ArrowUpRight,Plus,Check,ClipboardCheck,FileText,Layers,Camera,Mail,BookOpen,Play,MessageSquare} from 'lucide-react';
-import {Listing,money,origin} from '@/lib/listings';
+import {Listing,money} from '@/lib/listings';
 import './seller-showcase.css';
 import BeamAtmosphere from './BeamAtmosphere';
 function Label({children}:{children:React.ReactNode}){return <p className="eyebrow"><span/>{children}</p>}
@@ -64,7 +64,7 @@ export function Enquiry({selected}:{selected:Listing}){
     <div className="enquiry-document">
      <div className="document-header"><span><Mail size={21} aria-hidden="true"/>YOUR MESSAGE <span className="preview-label">(PREVIEW)</span></span><span>TO: SELLER</span></div>
      <div className="document-body" aria-live="polite" aria-label="Your message preview"><span className="document-greeting">Hello,</span><p>I’m interested in the <strong>{selected.brand} {selected.name}</strong> ({selected.year}), listed at {money(selected.price)}.</p>{chosen.length>0&&<><p>Could you please share the following:</p><ul>{selectedQuestions.map(q=><li key={q.id}><Check size={18} aria-hidden="true"/><span><strong>{q.label}</strong> — {q.detail}</span></li>)}</ul></>}{chosen.length===0&&<p className="document-empty">Select a topic to add it to your message.</p>}{custom&&<p className="custom-preview">{custom}</p>}<p>Please also confirm the current availability and asking price.</p><p>Thank you.</p></div>
-     <div className="document-actions"><button className="copy-button" onClick={async()=>{try{await navigator.clipboard.writeText(message);setCopied(true);setCopyError(false);}catch{setCopied(false);setCopyError(true);}}}>{copied?<Check size={19}/>:<ClipboardCheck size={19}/>} {copied?'Message copied':'Copy message'}</button><a href={origin+selected.path}>View listing & contact seller</a></div>
+     <div className="document-actions"><button className="copy-button" onClick={async()=>{try{await navigator.clipboard.writeText(message);setCopied(true);setCopyError(false);}catch{setCopied(false);setCopyError(true);}}}>{copied?<Check size={19}/>:<ClipboardCheck size={19}/>} {copied?'Message copied':'Copy message'}</button><a href={selected.path}>View listing & contact seller</a></div>
      <p className="document-note" role="status">{copyError?'Unable to copy automatically. Select and copy the preview text above.':copied?'Copied. Open the listing to send your message to the seller.':'Copy your message, then open the listing to contact the seller. Nothing is sent automatically.'}</p>
     </div>
    </div>

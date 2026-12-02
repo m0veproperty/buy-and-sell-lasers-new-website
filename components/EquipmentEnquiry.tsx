@@ -2,7 +2,7 @@
 
 import {useState,type FormEvent} from 'react';
 
-export default function EquipmentEnquiry({listingId}:{listingId:string}){
+export default function EquipmentEnquiry({listingId,privateSeller=false,managed=false}:{listingId:string;privateSeller?:boolean;managed?:boolean}){
   const [message,setMessage]=useState('');
   const [sent,setSent]=useState(false);
   const [busy,setBusy]=useState(false);
@@ -26,9 +26,9 @@ export default function EquipmentEnquiry({listingId}:{listingId:string}){
     }
   }
 
-  if(sent)return <p role="status">Your enquiry was added to the seller’s inbox.</p>;
+  if(sent)return <p role="status">{managed?"Your enquiry has been received. Our team will help you get in touch with the seller.":"Your enquiry was added to the seller’s inbox."}</p>;
   return <form className="contact-form" onSubmit={event=>void send(event)}>
-    <h2>Ask the seller</h2>
+    <h2>Message seller</h2>{privateSeller&&<p>This seller does not wish to disclose their private contact details. Use the form below to get in touch, and our team will pass on your enquiry.</p>}
     <label className="field-label">Name<input name="name" required maxLength={120}/></label>
     <label className="field-label">Email<input name="email" type="email" required maxLength={254}/></label>
     <label className="field-label">Message<textarea name="message" required maxLength={5000}/></label>
