@@ -28,7 +28,10 @@ type Snapshot = {capturedAt:string;machines:Omit<WordPressMachine,'classificatio
 
 function snapshot(){
   const raw=process.env.MARKETPLACE_WORDPRESS_INVENTORY;
-  return raw?JSON.parse(raw) as Snapshot:null;
+  if(!raw)return null;
+  const inventory=JSON.parse(raw) as Snapshot;
+  // Removed by the site owner; exclude it even from older imported snapshots.
+  return {...inventory,machines:inventory.machines.filter(machine=>machine.id!==10149)};
 }
 
 export async function wordpressInventory(service:Marketplace,{includeContacts=true}={}){
