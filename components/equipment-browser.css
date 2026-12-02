@@ -3,20 +3,20 @@
   padding: clamp(3rem, 7vw, 7rem) 0;
   background: radial-gradient(ellipse at 92% 0%, #dceaff, transparent 34%), radial-gradient(ellipse at 100% 96%, #d9efff, transparent 38%), radial-gradient(ellipse at 0% 82%, #e2ecfb, transparent 38%), #f4f7fc;
 }
-.equipment-heading {text-align:center;max-width:50rem;margin:0 auto clamp(1.75rem,4vw,3rem)}
-.equipment-heading h2 {margin:0;font-size:clamp(2.25rem,5vw,5rem);line-height:1.02;letter-spacing:-.065em}
+.equipment-heading {text-align:left;max-width:none;margin:18px 0 0}
+.equipment-heading h2 {margin:0;font-size:clamp(32px,3.3vw,48px);line-height:1.02;letter-spacing:-.065em}
 .equipment-heading em {color:#0959ed}
-.equipment-heading p {margin:1rem auto 0;max-width:34rem;color:#465f81}
+.equipment-heading p {margin:8px 0 0;max-width:none;color:#465f81;font-size:16px}
 .equipment-heading strong {display:inline-block;margin-bottom:.4rem}
 .equipment-categories,.equipment-filters {display:flex;gap:.6rem;margin-bottom:.9rem}
-.equipment-categories {flex-wrap:wrap}
+.equipment-categories {flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
 .equipment-categories button,.equipment-filters label {border:1px solid #c4d4e9;border-radius:12px;display:flex;align-items:center;gap:.55rem;background:#ffffff70;color:inherit}
 .equipment-categories button {flex:1 0 auto;justify-content:center;padding:.75rem;font-weight:700}
-.equipment-categories button[aria-pressed=true],.equipment-arrows button:last-child:not(:disabled),.equipment-ribbon {background:linear-gradient(130deg,#3769ae,#234777);color:white;border-color:transparent}
+.equipment-categories button[aria-pressed=true],.equipment-arrows button:last-child:not(:disabled),.equipment-ribbon {background:var(--market-blue,#075bef);color:white;border-color:transparent}
 .equipment-filters label {padding:0 .7rem}
 .equipment-filters label:first-child {flex:1}
 .equipment-filters input,.equipment-filters select {background:transparent;border:0;color:inherit;font:inherit;padding:.7rem .15rem;min-width:0;width:100%}
-.equipment-rail {margin-top:2rem}
+.equipment-rail {margin-top:1.25rem}
 .equipment-rail-title {display:flex;align-items:center;gap:1rem}
 .equipment-rail-title h3 {margin:0;font-size:clamp(1.65rem,3vw,3rem);letter-spacing:-.05em}
 .equipment-rail-line {height:1px;background:#afc6e5;flex:1}
