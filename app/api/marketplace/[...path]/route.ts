@@ -1,4 +1,4 @@
-import {portalEnquiries,markEnquiryReplied} from '@/backend/portal-enquiries';
+import {portalEnquiries,markEnquiryReplied,deleteEnquiry} from '@/backend/portal-enquiries';
 import {submitManagedEnquiry,retryManagedEnquiries} from '@/backend/managed-enquiries';
 import {importedMachines,updateImportedSchedule} from '@/backend/imported-inventory';
 import {NextRequest,NextResponse} from 'next/server';
@@ -74,6 +74,7 @@ async function handle(req:NextRequest,ctx:{params:Promise<{path:string[]}>}){
         return res;
       }
       const actor=await requirePortalPin(service,portalToken);
+      if(method==='DELETE'&&path.length===3&&path[1]==='enquiries'){await service.rate('portal-enquiry-write:'+actor.id,100);return response(await deleteEnquiry(service,actor,path[2]));}
       if(method==='GET'&&key==='operator/enquiries')return response({enquiries:await portalEnquiries(service)});
       if(method==='PATCH'&&path.length===3&&path[1]==='enquiries'){await service.rate('portal-enquiry-write:'+actor.id,100);return response(await markEnquiryReplied(service,actor,path[2],await json(req)));}
       if(method==='GET'&&key==='operator/imports')return response({machines:await importedMachines(service),enquiries:await service.db.all('SELECT * FROM imported_enquiries ORDER BY created_at DESC')});

@@ -23,3 +23,18 @@ export async function markEnquiryReplied(service:Marketplace,user:User,id:string
  else await service.db.run('DELETE FROM enquiry_replies WHERE enquiry_key=?',id);
  return {ok:true};
 }
+
+export async function deleteEnquiry(service:Marketplace,user:User,id:string){
+ await service.requireOperator(user);
+ const match=/^(managed|native|imported):([a-zA-Z0-9-]+)$/.exec(id);
+ if(!match)throw new ApiError(404,'Enquiry not found.');
+ const table={managed:'managed_enquiries',native:'enquiries',imported:'imported_enquiries'}[match[1] as 'managed'|'native'|'imported'];
+ await service.db.write(async db=>{
+   const row=await db.get<{listing_id:string;created_at:number;email:string;message:string}>(`SELECT * FROM ${table} WHERE id=?`,match[2]);
+   if(!row)throw new ApiError(404,'Enquiry not found.');
+   if(match[1]==='managed'&&row.listing_id.startsWith('import-'))await db.run('DELETE FROM imported_enquiries WHERE listing_id=? AND created_at=? AND email=? AND message=?',row.listing_id.slice(7),row.created_at,row.email,row.message);
+   await db.run(`DELETE FROM ${table} WHERE id=?`,match[2]);
+   await db.run('DELETE FROM enquiry_replies WHERE enquiry_key=?',id);
+ });
+ return {ok:true};
+}

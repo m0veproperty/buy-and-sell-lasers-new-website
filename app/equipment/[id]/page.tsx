@@ -7,6 +7,12 @@ import {sellerCategoryNames} from '@/lib/equipment-taxonomy';
 
 export const dynamic='force-dynamic';
 
+export async function generateMetadata({params}:{params:Promise<{id:string}>}){
+ const {id}=await params;const listing=await new Marketplace(await getStore()).publishedListing(id);
+ if(!listing)return {robots:{index:false}};
+ const title=listing.data.make+' '+listing.data.model;
+ return {title:title+' | Buy & Sell Lasers',description:listing.data.description?.slice(0,155),alternates:{canonical:'/equipment/'+id},openGraph:{title,images:listing.photos.length?['/api/marketplace/photos/'+listing.photos[0]]:['/og-image.png']}};
+}
 export default async function EquipmentPage({params}:{params:Promise<{id:string}>}){
   const {id}=await params;
   const store=await getStore().catch(error=>{

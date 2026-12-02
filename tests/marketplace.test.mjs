@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {mkdtempSync} from 'node:fs';
+import {rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
@@ -96,7 +97,7 @@ test('validation and persisted rate limits reject abusive inputs',async t=>{
 
 test('the driver preserves existing SQLite data across connections',async t=>{
   const directory=mkdtempSync(join(tmpdir(),'marketplace-'));
-  t.after(()=>rmSync(directory,{recursive:true,force:true}));
+  t.after(()=>rm(directory,{recursive:true,force:true,maxRetries:20,retryDelay:100}));
   const file=join(directory,'marketplace.sqlite');
   const previous=new DatabaseSync(file);
   previous.exec("CREATE TABLE users(id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE,name TEXT NOT NULL,password_hash TEXT NOT NULL,created_at INTEGER NOT NULL)");

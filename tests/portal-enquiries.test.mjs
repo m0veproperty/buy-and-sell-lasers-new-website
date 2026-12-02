@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {openStore} from '../backend/store.ts';
 import {Marketplace} from '../backend/service.ts';
-import {portalEnquiries,markEnquiryReplied} from '../backend/portal-enquiries.ts';
+import {portalEnquiries,markEnquiryReplied,deleteEnquiry} from '../backend/portal-enquiries.ts';
 test('portal enquiries retain machine details, deduplicate imports and protect persistent reply status',async t=>{
  const db=await openStore(':memory:'),s=new Marketplace(db);t.after(()=>db.close());
  const user={id:'operator',email:'operator@example.invalid',name:'Operator'};
@@ -19,4 +19,13 @@ test('portal enquiries retain machine details, deduplicate imports and protect p
  await markEnquiryReplied(s,user,'managed:test',{replied:false});assert.equal((await portalEnquiries(s))[0].repliedAt,null);
  await assert.rejects(markEnquiryReplied(s,user,'managed:missing',{replied:true}),e=>e.status===404);
  await assert.rejects(markEnquiryReplied(s,user,'managed:test',{replied:'yes'}),e=>e.status===400);
+ await assert.rejects(deleteEnquiry(s,{id:'other'},'managed:test'),e=>e.status===403);
+ await markEnquiryReplied(s,user,'managed:test',{replied:true});
+ await deleteEnquiry(s,user,'managed:test');
+ const remaining=await portalEnquiries(s);assert.equal(remaining.length,1);assert.equal(remaining[0].name,'Earlier buyer');
+ assert.equal((await db.all('SELECT * FROM enquiry_replies')).length,0);
+ assert.equal((await db.all('SELECT * FROM imported_enquiries')).length,1);
+ await assert.rejects(deleteEnquiry(s,user,'managed:test'),e=>e.status===404);
+ await assert.rejects(deleteEnquiry(s,user,'managed:test;DROP TABLE users'),e=>e.status===404);
+ await deleteEnquiry(s,user,remaining[0].id);assert.equal((await portalEnquiries(s)).length,0);
 });
