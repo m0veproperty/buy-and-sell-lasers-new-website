@@ -12,11 +12,12 @@ test('private enquiries persist, address the team, retry safely and reject hidde
  process.env.RESEND_API_KEY='test-key';process.env.MARKETPLACE_EMAIL_FROM='test@example.invalid';process.env.APP_ORIGIN='https://new.example.invalid';
  process.env.MARKETPLACE_WORDPRESS_INVENTORY=JSON.stringify({capturedAt:'test',machines:[{id:5390,title:'Private machine',slug:'private-machine',status:'publish',source:null},{id:6767,title:'Draft machine',slug:'draft',status:'draft'},{id:10149,title:'Deleted machine',status:'publish'}]});
  let fail=true;const messages=[];global.fetch=async (url,options)=>{assert.equal(url,'https://api.resend.com/emails');messages.push({body:JSON.parse(options.body),key:options.headers['Idempotency-Key']});return new Response(JSON.stringify(fail?{error:'temporary'}:{id:'email-test'}),{status:fail?503:200});};
- const input={name:'Test Buyer',email:'buyer@example.invalid',message:'Please confirm the included handpieces.'};
+ const input={name:'Test Buyer',email:'buyer@example.invalid',message:'Please confirm the included handpieces.',offerPrice:'2500.50',clinic:'Example Clinic',phone:'+44 7700 900000'};
  const result=await submitManagedEnquiry(service,'wp-5390',input);
  assert.equal((await db.get('SELECT * FROM managed_enquiries WHERE id=?',result.id)).sent_at,null);
  assert.deepEqual(messages[0].body.to,['info@buyandselllasers.com']);assert.equal(messages[0].body.reply_to,input.email);
  assert.match(messages[0].body.subject,/Private machine.*wp-5390/);assert.match(messages[0].body.text,/https:\/\/new.example.invalid\/inventory\/5390/);assert.match(messages[0].body.text,/included handpieces/);
+ assert.match(messages[0].body.text,/2500.50/);assert.match(messages[0].body.text,/Example Clinic/);assert.match((await db.get('SELECT * FROM managed_enquiries WHERE id=?',result.id)).message,/Phone:/);
  fail=false;assert.equal((await retryManagedEnquiries(service)).sent,1);assert.equal(messages[0].key,messages[1].key);assert((await db.get('SELECT * FROM managed_enquiries WHERE id=?',result.id)).sent_at);
  await retryManagedEnquiries(service);assert.equal(messages.length,2);
  await assert.rejects(submitManagedEnquiry(service,'wp-6767',input),e=>e.status===404);await assert.rejects(submitManagedEnquiry(service,'wp-10149',input),e=>e.status===404);

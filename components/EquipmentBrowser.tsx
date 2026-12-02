@@ -36,8 +36,8 @@ function MachineRail({title,machines,featured,onSelect}:{title:string;machines:H
         <button type="button" aria-label={'Next '+title.toLowerCase()} disabled={ends.end} onClick={()=>move(1)}><ArrowRight size={20}/></button>
       </div>}
     </div>
-    {!featured&&<p className="equipment-examples">Example machines for browsing. These are not available listings.</p>}
-    {machines.length===0?<p>No {featured?'featured listings':'examples'} match these filters.</p>:
+    
+    {machines.length===0?<p>No machines match these filters.</p>:
       <div className="equipment-track" ref={rail} tabIndex={0} aria-label={title}>
         {machines.map((machine,index)=>{
           const spotlight=listings.find(item=>item.id===machine.spotlight);
@@ -51,8 +51,8 @@ function MachineRail({title,machines,featured,onSelect}:{title:string;machines:H
               <h4>{machine.href?<a href={machine.href}>{machine.title}</a>:machine.title}</h4>
               {machine.description&&<p>{machine.description}</p>}
               <div className="equipment-tile-bottom">
-                {machine.price!==null?<span><strong>{money(machine.price)}</strong> <small>asking price</small></span>:<small>{featured?'See listing for price':'Catalogue example'}</small>}
-                {machine.href&&<a href={machine.href} aria-label={'View '+machine.title}><ArrowUpRight size={20}/></a>}
+                {machine.price!==null?<span><strong>{money(machine.price)}</strong> <small>asking price</small></span>:<small>Price on enquiry</small>}
+                {machine.href&&<a href={machine.href} aria-label={'View '+machine.title}>{featured&&<span>View listing</span>}<ArrowRight size={20}/></a>}
               </div>
               {spotlight&&<a className="equipment-inspect" href="#home.inspect" onClick={()=>onSelect(spotlight)}>Inspect machine</a>}
             </div>
@@ -79,7 +79,7 @@ export default function EquipmentBrowser({onSelect}:{selected:Listing;onSelect:(
   },[]);
   const matches=(machines??[]).filter(machine=>
     (category==='All equipment'||machine.category.includes(category))&&
-    (!budget||!machine.featured||(machine.price!==null&&machine.price<=Number(budget)))&&
+    (!budget||(machine.price!==null&&machine.price<=Number(budget)))&&
     [machine.title,machine.year,...machine.category].join(' ').toLowerCase().includes(query.trim().toLowerCase())
   ).sort((a,b)=>{
     if(sort==='featured')return 0;
@@ -91,8 +91,8 @@ export default function EquipmentBrowser({onSelect}:{selected:Listing;onSelect:(
   return <section className="equipment-showcase" id="home.finder">
     <div className="section-shell">
       <header className="equipment-heading">
-        <h2>A new possibility.<br/><em>The right equipment.</em></h2>
-        <p><strong>Explore the equipment that fits your plans.</strong><br/>Compare professional laser and light-based systems for your next upgrade.</p>
+        <h2>Browse lasers</h2>
+        <p>Compare pre-owned laser equipment by model, asking price and the details supplied by each seller.</p>
       </header>
       <div className="equipment-categories" aria-label="Equipment categories">
         {['All equipment',...categories.map(item=>item.name)].map((name,index)=>{
@@ -109,7 +109,7 @@ export default function EquipmentBrowser({onSelect}:{selected:Listing;onSelect:(
         {!machines&&!error&&<p role="status">Loading machines…</p>}
         {error&&<p role="status">The homepage inventory is temporarily unavailable. <a href="/shop/">Browse the shop</a>.</p>}
         {machines&&<>
-          <MachineRail title="Featured lasers" machines={matches.filter(machine=>machine.featured)} featured onSelect={onSelect}/>
+          <MachineRail title="Featured listings" machines={matches.filter(machine=>machine.featured)} featured onSelect={onSelect}/>
           <MachineRail title="More lasers" machines={matches.filter(machine=>!machine.featured)} featured={false} onSelect={onSelect}/>
         </>}
       </div>

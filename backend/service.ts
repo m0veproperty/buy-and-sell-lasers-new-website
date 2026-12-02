@@ -1,3 +1,4 @@
+import {enquiryMessage} from './enquiry-message.ts';
 import {randomBytes,randomUUID,createHash,scrypt as scryptCallback,timingSafeEqual} from 'node:crypto';
 import {promisify} from 'node:util';
 import type {Queries,Store} from './store.ts';
@@ -274,7 +275,7 @@ export class Marketplace {
   }
 
   async enquire(id:string,input:Record<string,unknown>){
-    const name=text(input.name,'Name',120),address=email(input.email),message=text(input.message,'Message',5000);
+    const name=text(input.name,'Name',120),address=email(input.email),message=validatedEnquiryMessage(input);
     const enquiryId=randomUUID(),now=Date.now();
     const inserted=await this.db.run(`INSERT INTO enquiries
       SELECT ?,id,?,?,?,? FROM listings WHERE id=? AND state='published' AND expires_at>?`,
@@ -296,3 +297,5 @@ export class Marketplace {
     return {id};
   }
 }
+
+function validatedEnquiryMessage(input:Record<string,unknown>){try{return enquiryMessage(input);}catch(error){throw new ApiError(400,error instanceof Error?error.message:'Invalid enquiry.');}}

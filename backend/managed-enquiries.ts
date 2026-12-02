@@ -1,3 +1,4 @@
+import {enquiryMessage} from './enquiry-message.ts';
 import {randomUUID} from 'node:crypto';
 import {ApiError,Marketplace,text} from './service.ts';
 import {importedMachines} from './imported-inventory.ts';
@@ -30,7 +31,7 @@ export async function sendManagedEnquiry(service:Marketplace,id:string){
 }
 export async function submitManagedEnquiry(service:Marketplace,listingId:string,input:Record<string,unknown>){
   const item=await enquiryListing(service,listingId);
-  const name=text(input.name,'Name',120,1),email=text(input.email,'Email',254,3).trim(),message=text(input.message,'Message',5000,1);
+  const name=text(input.name,'Name',120,1),email=text(input.email,'Email',254,3).trim(),message=validatedEnquiryMessage(input);
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new ApiError(400,'Enter a valid email address.');
   const id=randomUUID(),created=Date.now(),url=new URL(item.path,process.env.APP_ORIGIN||'https://buy-and-sell-lasers-new-website.vercel.app').href;
   await service.db.write(async db=>{
@@ -45,3 +46,5 @@ export async function retryManagedEnquiries(service:Marketplace){
   let sent=0;for(const row of rows){try{await sendManagedEnquiry(service,row.id);sent++;}catch{}}
   return {sent,pending:rows.length-sent};
 }
+
+function validatedEnquiryMessage(input:Record<string,unknown>){try{return enquiryMessage(input);}catch(error){throw new ApiError(400,error instanceof Error?error.message:'Invalid enquiry.');}}

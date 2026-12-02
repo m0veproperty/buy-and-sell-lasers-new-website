@@ -8,8 +8,8 @@
 .split-experience .opening-benefits{justify-content:flex-start;margin-top:36px;gap:15px;width:100%}
 .split-experience .opening-benefit{padding:0 15px 0 0;gap:9px;align-items:flex-start}
 .split-experience .opening-benefit svg{width:25px;height:25px}
-.split-experience .opening-benefit strong{font-size:10px;line-height:1.5}
-.split-experience .opening-benefit small{font-size:10px;line-height:1.6}
+.split-experience .opening-benefit strong{font-size:14px;line-height:1.5}
+.split-experience .opening-benefit small{font-size:13px;line-height:1.6}
 .split-experience .wire-reveal{pointer-events:none;opacity:1;visibility:visible}
 .split-experience .wire-sculpture{inset:0 12% 155px;transform:translate(calc(26vw * (1 - var(--expansion))),calc(45px * (1 - var(--expansion)))) scale(calc(.84 + .16 * var(--expansion)));will-change:transform}
 .split-experience .wire-caption,.split-experience .wire-annotation{opacity:var(--detail-opacity)}
@@ -50,8 +50,8 @@
 .split-experience .experience-intro h1 {
   color: #0d1b3b;
   font-family: Geist, Arial, sans-serif;
-  font-weight: 700;
-  font-size: clamp(46px, 6vw, 104px);
+  font-weight: 750;
+  font-size: clamp(44px, 5.8vw, 100px);
   line-height: 1.01;
 }
 .split-experience .experience-intro h1 > span {
@@ -61,11 +61,12 @@
 .split-experience .experience-intro .eyebrow {
   color: #355988;
   font-size: clamp(9px, .95vw, 14px);
-  letter-spacing: .16em;
+  letter-spacing: .13em;
+  margin-bottom: 18px;
 }
 .split-experience .experience-description {
   color: #49648b;
-  font-size: clamp(15px, 1.55vw, 25px);
+  font-size: clamp(16px, 1.4vw, 22px);
 }
 .split-experience .experience-actions .action {
   background: linear-gradient(120deg, #0758ef, #0640b0 60%, #0758ef);

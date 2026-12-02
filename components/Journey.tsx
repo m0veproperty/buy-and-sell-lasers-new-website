@@ -16,7 +16,7 @@ export function Selling(){
    <figure className="seller-art-stage"><div className="studio-halo" aria-hidden="true"/><div className="seller-light-orbit" aria-hidden="true"/><img className="seller-showcase-art" src="/images/laser-studio-2026.webp" width={933} height={1400} alt="Illustration of an unbranded professional laser machine in silver with blue accents" loading="lazy" decoding="async"/><figcaption>New possibilities for good equipment.</figcaption></figure>
    <div className="seller-showcase-copy">
     <Label>MAKE ROOM FOR WHAT’S NEXT</Label>
-    <h2 id="seller-showcase-title">Your machine.<br/>Someone’s <em>next move.</em></h2>
+    <h2 id="seller-showcase-title">Sell your laser<br/><em>with the details ready.</em></h2>
     <p className="seller-showcase-intro">Upgrading your equipment or changing direction? Give another clinic a clear picture of what you have to offer, with honest details, quality photos and the information buyers need to make a confident decision.</p>
     <ul className="seller-showcase-steps">
      {steps.map(({Icon,title,description})=><li key={title}>
@@ -38,7 +38,7 @@ export function BuyingPath(){
   {href:'/purchasing-a-second-hand-laser-machine/',Icon:Layers,title:'Compare the whole picture.',text:'Look at configuration, condition and costs alongside the price.',label:'Build a better shortlist'},
   {href:'#home.enquiry',Icon:MessageSquare,title:'Start a useful conversation.',text:'Put your questions together before you contact the seller.',label:'Create your message'},
  ];
- return <section className="buying-path section-shell" aria-labelledby="buying-path-title"><div className="buying-path-heading"><Label>A LITTLE CLARITY GOES A LONG WAY</Label><h2 id="buying-path-title">Your next step.<br/><span>Better informed.</span></h2></div><div className="buying-path-links">{links.map(({href,Icon,title,text,label})=><a key={href} href={href}><Icon size={25} aria-hidden="true"/><h3>{title}</h3><p>{text}</p><span>{label}</span></a>)}</div></section>;
+ return <section className="buying-path section-shell" aria-labelledby="buying-path-title"><div className="buying-path-heading"><Label>A LITTLE CLARITY GOES A LONG WAY</Label><h2 id="buying-path-title">Before you<br/><span>contact a seller.</span></h2></div><div className="buying-path-links">{links.map(({href,Icon,title,text,label})=><a key={href} href={href}><Icon size={25} aria-hidden="true"/><h3>{title}</h3><p>{text}</p><span>{label}</span></a>)}</div></section>;
 }
 const questions=[{id:'service',label:'Service history',detail:'Dated service records and details of the most recent service.',icon:FileText},{id:'accessories',label:'Included accessories',detail:'A complete list of handpieces, cables, stand and other accessories.',icon:Plus},{id:'condition',label:'Condition photographs',detail:'Recent close-ups of the screen, casing, handpieces and any faults.',icon:Camera},{id:'demo',label:'A demonstration',detail:'Options for seeing the equipment and asking about its operation.',icon:Play}];
 export function Enquiry({selected}:{selected:Listing}){
@@ -51,7 +51,7 @@ export function Enquiry({selected}:{selected:Listing}){
   <BeamAtmosphere/>
   <div className="section-shell enquiry-shell">
    <div className="enquiry-heading">
-    <div><Label>BEFORE YOU MESSAGE THE SELLER</Label><h2>Good questions.<br/><em>Better conversations.</em></h2><p>Build a clear, confident message with a ready-made checklist. Get the information you need and make the next conversation count.</p></div>
+    <div><Label>BEFORE YOU MESSAGE THE SELLER</Label><h2>What would you like<br/><em>to ask the seller?</em></h2><p>Choose the records and photographs you need, then add any questions about the machine. You can use the message when you contact the seller.</p></div>
     <div className="enquiry-art"><div className="studio-halo" aria-hidden="true"/><img src="/images/laser-studio-2026.webp" width="933" height="1400" alt="Illustration of an unbranded laser console" loading="lazy" decoding="async"/><div className="confidence-note"><span><Check size={24} aria-hidden="true"/></span><div><strong>Ask with confidence.</strong><p>The right information.<br/>A clearer next step.</p></div></div></div>
    </div>
    <div className="enquiry-layout">
