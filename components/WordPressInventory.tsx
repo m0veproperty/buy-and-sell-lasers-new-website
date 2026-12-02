@@ -1,7 +1,7 @@
 'use client';
 
 import {useState,type FormEvent} from 'react';
-import {ExternalLink, Search} from 'lucide-react';
+import {Search} from 'lucide-react';
 import type {Classification,WordPressMachine} from '@/backend/operator-inventory';
 import {listings} from '@/lib/listings';
 import PortalThumbnail from './PortalThumbnail';
@@ -55,8 +55,7 @@ function MachineRow({machine,onSave}:{machine:WordPressMachine;onSave:(classific
       {contact.package&&<small className="portal-contact">{contact.package}</small>}
       {contact.expires&&<small className="portal-contact">Ends {contact.expires}</small>}</>:<small>—</small>}</td>
     <td><details><summary>Details</summary>
-      <div className="portal-media-gallery">{machine.images?.map(src=><a key={src} href={src} target="_blank" rel="noreferrer"><img src={src} alt={machine.title} loading="lazy"/></a>)}</div><p style={{whiteSpace:'pre-wrap'}}>{machine.description||'No description was supplied in the source listing.'}</p>{machine.sourceUrl&&<p><a href={machine.sourceUrl}>Original product listing ↗</a></p>}<p>Plugin status · {machine.pluginStatus??'Unknown'}<br/>Payment status · {machine.paymentStatus??'Unknown'}</p>
-      <p><a href={'https://buyandselllasers.com/wp-admin/post.php?action=edit&post='+machine.id}>Open in WordPress <ExternalLink size={13}/></a></p>
+      <div className="portal-media-gallery">{machine.images?.map(src=><a key={src} href={src} target="_blank" rel="noreferrer"><img src={src} alt={machine.title} loading="lazy"/></a>)}</div><p style={{whiteSpace:'pre-wrap'}}>{machine.description||'No description was supplied in the source listing.'}</p><p>Plugin status · {machine.pluginStatus??'Unknown'}<br/>Payment status · {machine.paymentStatus??'Unknown'}</p>
       {example&&<p><a href={example.path}>New-site catalogue entry</a></p>}
       <form onSubmit={submit}>
         <label>Classification<select value={label} onChange={e=>setLabel(e.target.value as Classification)}>
@@ -76,7 +75,7 @@ export default function WordPressInventory({inventory}:{inventory:Inventory|null
   const [status,setStatus]=useState('');
   const [source,setSource]=useState('');
   const [updates,setUpdates]=useState<Record<number,{classification:Classification;note:string}>>({});
-  if(!inventory)return <section className="portal-panel"><h2>WordPress inventory</h2><p>The inventory snapshot is unavailable.</p></section>;
+  if(!inventory)return <section className="portal-panel"><h2>Imported inventory</h2><p>The inventory snapshot is unavailable.</p></section>;
   const machines=inventory.machines.map(machine=>({...machine,...updates[machine.id]}));
   const matches=machines.filter(machine=>
     (!classification||machine.classification===classification)&&(!status||machine.status===status)&&

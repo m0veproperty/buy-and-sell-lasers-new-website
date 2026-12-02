@@ -1,0 +1,197 @@
+[
+  {
+    "source": "/how-it-works",
+    "destination": "/choose-us",
+    "permanent": true
+  },
+  {
+    "source": "/my-account",
+    "destination": "/account",
+    "permanent": true
+  },
+  {
+    "source": "/faq",
+    "destination": "/choose-us",
+    "permanent": true
+  },
+  {
+    "source": "/sell-your-laser/basic",
+    "destination": "/sell-my-laser/basic",
+    "permanent": true
+  },
+  {
+    "source": "/sell-your-laser/standard",
+    "destination": "/sell-my-laser/standard",
+    "permanent": true
+  },
+  {
+    "source": "/sell-your-laser/premium",
+    "destination": "/sell-my-laser/premium",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/lumenis-lightsheer-ep",
+    "destination": "/inventory/5390",
+    "permanent": true
+  },
+  {
+    "source": "/skin-treatment-machine/808-3wave-diode-laser",
+    "destination": "/inventory/5400",
+    "permanent": true
+  },
+  {
+    "source": "/skin-treatment-machine/2-in-1-e-light-opt-shr-ipl-and-nd-yag-laser-machine",
+    "destination": "/inventory/5438",
+    "permanent": true
+  },
+  {
+    "source": "/all-in-one-machines/808-755-1064nm-diode-laser-hair-removal-machine",
+    "destination": "/inventory/5452",
+    "permanent": true
+  },
+  {
+    "source": "/all-in-one-machines/3-in-1-opt-shr-ipl-skin-therapy-hair-removal-nd-yag-laser-tattoo-removal-machine",
+    "destination": "/inventory/5472",
+    "permanent": true
+  },
+  {
+    "source": "/all-in-one-machines/3-in-1-laser-tattoo-removal-skin-tightening-ipl-painless-hair-removal-machine",
+    "destination": "/inventory/5491",
+    "permanent": true
+  },
+  {
+    "source": "/laser-tattoo-removal-machines/ipl-rf-elight-nd-yag-laser-tattoo-hair-removal-skin-rejuvenation-machine",
+    "destination": "/inventory/5510",
+    "permanent": true
+  },
+  {
+    "source": "/ipl-machines/palomar-starlux-300-laser-ipl",
+    "destination": "/inventory/5523",
+    "permanent": true
+  },
+  {
+    "source": "/slimming-machines/cryoskin-3-0-body-slimming-cryotherapy-machine",
+    "destination": "/inventory/5788",
+    "permanent": true
+  },
+  {
+    "source": "/slimming-machines/syneron-velashape",
+    "destination": "/inventory/5790",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/accent-pro",
+    "destination": "/inventory/5818",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/btl-exilis-elite",
+    "destination": "/inventory/5822",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/excel-hr",
+    "destination": "/inventory/5827",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/zeltiq-coolsculpting",
+    "destination": "/inventory/5831",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/apogee-elite-elmd-with-zimmer-chiller",
+    "destination": "/inventory/5838",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/alma-soprano-ice-platinum-trio",
+    "destination": "/inventory/5842",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/vivace",
+    "destination": "/inventory/5849",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/nu-trilaze",
+    "destination": "/inventory/5912",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/nu-erays",
+    "destination": "/inventory/5916",
+    "permanent": true
+  },
+  {
+    "source": "/all-in-one-machines/lynton-lasers-excelight",
+    "destination": "/inventory/5925",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/ace-diode-triple-wavelength-laser-hair-removal-machine-2019",
+    "destination": "/inventory/5976",
+    "permanent": true
+  },
+  {
+    "source": "/slimming-machines/apollo-med-ems-rf-slimming-machine",
+    "destination": "/inventory/5990",
+    "permanent": true
+  },
+  {
+    "source": "/slimming-machines/cryotone-body-contouring-machine",
+    "destination": "/inventory/5996",
+    "permanent": true
+  },
+  {
+    "source": "/laser-tattoo-removal-machines/cynosure-revlite-si-2016",
+    "destination": "/inventory/6004",
+    "permanent": true
+  },
+  {
+    "source": "/laser-tattoo-removal-machines/quanta-q-plus-t-q-switched-laser-2011",
+    "destination": "/inventory/6015",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/all-white-laser-aw3-bullet-s-line-2023",
+    "destination": "/inventory/6055",
+    "permanent": true
+  },
+  {
+    "source": "/ipl-machines/lynton-excelight",
+    "destination": "/inventory/6071",
+    "permanent": true
+  },
+  {
+    "source": "/ipl-machines/lynton-excelight-2022",
+    "destination": "/inventory/6085",
+    "permanent": true
+  },
+  {
+    "source": "/laser-tattoo-removal-machines/titan-3-laser",
+    "destination": "/inventory/6111",
+    "permanent": true
+  },
+  {
+    "source": "/all-in-one-machines/zte-laser-xtreme-200-2020-2",
+    "destination": "/inventory/6642",
+    "permanent": true
+  },
+  {
+    "source": "/all-in-one-machines/quanta-thunder-mt-2018",
+    "destination": "/inventory/6765",
+    "permanent": true
+  },
+  {
+    "source": "/others/n-lase-desktop-pro-2023",
+    "destination": "/inventory/10180",
+    "permanent": true
+  },
+  {
+    "source": "/laser-hair-removal-machines/cynosure-elite-iq-pro-2024",
+    "destination": "/inventory/10286",
+    "permanent": true
+  }
+]

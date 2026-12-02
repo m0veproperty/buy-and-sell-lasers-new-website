@@ -1,4 +1,3 @@
-export const origin='https://buyandselllasers.com';
 export type Listing={id:string;name:string;brand:string;year:string;category:string;price:number;image:string;path:string;location?:string;description:string;conditionGrade?:string;};
 export const listings:Listing[]=[
  {id:'aw3',description:"A 2024 hair-removal machine with a handpiece, stand and accessories. The seller reports under 300k shots and service history; a screen-edge chip is disclosed.",name:'Schnelle Ultra',brand:'AW3',year:'2024',category:'Hair removal',price:9500,image:'aw3-main',path:'/laser-hair-removal-machines/aw3-schnelle-ultra-2024/',location:'Burton on Trent',conditionGrade:'Used'},
