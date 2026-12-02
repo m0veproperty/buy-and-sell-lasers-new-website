@@ -43,9 +43,14 @@ export async function wordpressInventory(service:Marketplace,{includeContacts=tr
   const rawContacts=includeContacts?process.env.MARKETPLACE_WORDPRESS_CONTACTS:undefined;
   const contacts=rawContacts?JSON.parse(rawContacts) as Record<string,ListingContact>:{};
   return {...inventory,machines:inventory.machines.map(machine=>{
+    const details=(legacyDetails as Record<string,{description:string;images:string[];sourceUrl:string}>)[String(machine.id)];
+    // Only local copies may be rendered. Source URLs are provenance, never a media fallback.
+    const local=(src:string)=>/^\/(?:images|videos|api\/marketplace\/photos)\//.test(src)&&!src.includes('\\');
+    const images=(details?.images??machine.images??[]).filter(local);
+    const image=images[0]??(machine.image&&local(machine.image)?machine.image:undefined);
     const classification=byId.get(machine.id)?.label??(machine.source==='laser_market_form'?'genuine':'demo');
     return {
-      ...machine,...(legacyDetails as Record<string,{description:string;images:string[];sourceUrl:string}>)[String(machine.id)],classification,
+      ...machine,...details,images,image,classification,
       categories:categoriesForWordPress(machine.id,machine.title),
       manufacturer:manufacturerForWordPress(machine.title),
       conditionGrade:conditionForWordPress(machine.title),
