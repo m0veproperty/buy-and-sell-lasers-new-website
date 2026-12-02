@@ -1,8 +1,15 @@
 'use client';
 
-import {useState,type FormEvent} from 'react';
+import {useEffect,useId,useRef,useState,type FormEvent} from 'react';
 
-export default function EquipmentEnquiry({listingId,privateSeller=false,managed=false}:{listingId:string;privateSeller?:boolean;managed?:boolean}){
+export default function EquipmentEnquiry({listingId,privateSeller=false,managed=false,expanded,onExpandedChange,formId}:{listingId:string;privateSeller?:boolean;managed?:boolean;expanded?:boolean;onExpandedChange?:(open:boolean)=>void;formId?:string}){
+  const generatedId=useId(),id=formId??generatedId;
+  const [localOpen,setLocalOpen]=useState(false);
+  const open=expanded??localOpen;
+  const nameInput=useRef<HTMLInputElement>(null);
+  const trigger=useRef<HTMLButtonElement>(null);
+  function toggle(){const next=!open;setLocalOpen(next);onExpandedChange?.(next);if(!next)trigger.current?.focus();}
+  useEffect(()=>{if(open)nameInput.current?.focus({preventScroll:true});},[open]);
   const [message,setMessage]=useState('');
   const [sent,setSent]=useState(false);
   const [busy,setBusy]=useState(false);
@@ -27,12 +34,12 @@ export default function EquipmentEnquiry({listingId,privateSeller=false,managed=
   }
 
   if(sent)return <p role="status">{managed?"Your enquiry has been received. Our team will help you get in touch with the seller.":"Your enquiry was added to the seller’s inbox."}</p>;
-  return <form className="contact-form" onSubmit={event=>void send(event)}>
+  return <div className="enquiry-disclosure"><button ref={trigger} type="button" className="action" aria-expanded={open} aria-controls={id} onClick={toggle}>{open?'Close enquiry form':'Message seller'}</button><div id={id} hidden={!open}><form className="contact-form enquiry-reveal" onSubmit={event=>void send(event)}>
     <h2>Message seller</h2>{privateSeller&&<p>This seller does not wish to disclose their private contact details. Use the form below to get in touch, and our team will pass on your enquiry.</p>}
-    <label className="field-label">Name<input name="name" required maxLength={120}/></label>
+    <label className="field-label">Name<input ref={nameInput} name="name" required maxLength={120}/></label>
     <label className="field-label">Email<input name="email" type="email" required maxLength={254}/></label>
     <label className="field-label">Message<textarea name="message" required maxLength={5000}/></label>
     {message&&<p role="alert">{message}</p>}
     <button className="action" disabled={busy}>Send enquiry</button>
-  </form>;
+  </form></div></div>;
 }
