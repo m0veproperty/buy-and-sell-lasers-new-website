@@ -1,6 +1,11 @@
-import {absoluteUrl,assetUrl} from './site.ts';
+import {absoluteUrl,assetUrl,canonicalPath} from './site.ts';
+import {listings} from './listings.ts';
 export const sitemapKinds=['pages','articles','categories','authors','equipment'] as const;
 export type SitemapEntry={path:string;modified?:string;images?:string[]};
+export function indexableEquipmentEntries(machines:{href?:string;image?:string}[]):SitemapEntry[]{
+ const excluded=new Set(listings.filter(item=>item.id==='vcombo').map(item=>canonicalPath(item.path)));
+ return machines.flatMap(machine=>machine.href&&!excluded.has(canonicalPath(machine.href))?[{path:machine.href,images:machine.image?[machine.image]:[]}]:[]);
+}
 const escape=(value:string)=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 export function sitemapIndex(){return '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+sitemapKinds.map(kind=>`<sitemap><loc>${absoluteUrl(`/sitemaps/${kind}.xml`)}</loc></sitemap>`).join('')+'</sitemapindex>';}
 export function sitemapXml(entries:SitemapEntry[]){

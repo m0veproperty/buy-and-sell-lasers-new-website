@@ -32,7 +32,7 @@ const robots=await get('/robots.txt');const robotsText=await robots.text();
 const api=await get('/api/marketplace/home-machines');await api.body?.cancel();
 const report={base,checkedAt:new Date().toISOString(),indexStatus:index.status,sections:sectionsResult,pages,redirects:redirectResults,notFoundStatus:missing.status,robots:robotsText,headers:{nosniff:home.headers.get('x-content-type-options'),csp:home.headers.get('content-security-policy'),frameOptions:home.headers.get('x-frame-options'),poweredBy:home.headers.get('x-powered-by'),hsts:home.headers.get('strict-transport-security'),apiCacheControl:api.headers.get('cache-control')}};
 report.issues=[
- ...pages.filter(p=>p.status!==200||p.canonical!==p.url||p.h1!==1||/noindex/.test(p.robots??'')).map(p=>({type:'page',...p})),
+ ...pages.filter(p=>p.status!==200||!p.canonical||new URL(p.canonical).href!==new URL(p.url).href||p.h1!==1||/noindex/.test(p.robots??'')).map(p=>({type:'page',...p})),
  ...redirectResults.filter(r=>![301,308].includes(r.status)||r.destinationStatus!==200||new URL(r.location||'/',base).pathname!==r.destination).map(r=>({type:'redirect',...r})),
  ...(new Set(entries.map(e=>e.url)).size!==entries.length?[{type:'duplicate sitemap URL'}]:[]),
  ...(missing.status!==404?[{type:'invalid 404'}]:[]),

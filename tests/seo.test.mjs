@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {absoluteUrl,canonicalPath,jsonLd,siteUrl} from '../lib/site.ts';
-import {sitemapIndex,sitemapXml,sitemapKinds} from '../lib/sitemaps.ts';
+import {sitemapIndex,sitemapXml,sitemapKinds,indexableEquipmentEntries} from '../lib/sitemaps.ts';
+import {listings} from '../lib/listings.ts';
 import {publicPages,pageMetadata} from '../lib/seo.ts';
 import redirects from '../lib/legacy-redirects.json' with {type:'json'};
 
@@ -24,6 +25,12 @@ test('redirects are permanent, unique and do not loop or point to another config
  const sources=new Set(redirects.map(r=>canonicalPath(r.source)));
  assert.equal(sources.size,redirects.length);
  for(const redirect of redirects){assert.equal(redirect.permanent,true);assert.notEqual(canonicalPath(redirect.source),canonicalPath(redirect.destination));assert.ok(!sources.has(canonicalPath(redirect.destination)),`Redirect chain: ${redirect.source}`);}
+});
+
+test('the live equipment feed cannot reintroduce a noindex demonstration page into the sitemap',()=>{
+ const demo=listings.find(item=>item.id==='vcombo');
+ const entries=indexableEquipmentEntries([{href:demo.path},{href:demo.path.replace(/\/$/,'')},{href:'/equipment/published-item',image:'/images/example.webp'},{image:'/images/missing-link.webp'}]);
+ assert.deepEqual(entries,[{path:'/equipment/published-item',images:['/images/example.webp']}]);
 });
 test('JSON-LD safely serializes content containing HTML delimiters',()=>{
  const serialized=jsonLd({name:'</script><script>alert(1)</script>'});
