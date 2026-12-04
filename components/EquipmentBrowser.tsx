@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 
-import {useEffect,useRef,useState} from 'react';
+import {startTransition,useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,ArrowUpRight,Grid2X2,ImageIcon,Layers,Search,SlidersHorizontal,Sparkles,Target,Waves,Zap} from 'lucide-react';
 import {categories,listings,money,type Listing} from '@/lib/listings';
 import type {HomeMachine} from '@/lib/home-machines';
@@ -15,7 +15,7 @@ function MachineRail({title,machines,featured,onSelect}:{title:string;machines:H
   useEffect(()=>{
     const element=rail.current;
     if(!element)return;
-    const update=()=>setEnds({start:element.scrollLeft<4,end:element.scrollLeft+element.clientWidth>=element.scrollWidth-4});
+    const update=()=>{const start=element.scrollLeft<4,end=element.scrollLeft+element.clientWidth>=element.scrollWidth-4;setEnds(previous=>previous.start===start&&previous.end===end?previous:{start,end});};
     element.scrollLeft=0;
     update();
     const observer=new ResizeObserver(update);
@@ -64,6 +64,7 @@ function MachineRail({title,machines,featured,onSelect}:{title:string;machines:H
 }
 
 export default function EquipmentBrowser({onSelect}:{selected:Listing;onSelect:(item:Listing)=>void}){
+  const section=useRef<HTMLElement>(null);
   const [machines,setMachines]=useState<HomeMachine[]|null>(null);
   const [error,setError]=useState(false);
   const [category,setCategory]=useState('All equipment');
@@ -72,11 +73,18 @@ export default function EquipmentBrowser({onSelect}:{selected:Listing;onSelect:(
   const [sort,setSort]=useState('featured');
   useEffect(()=>{
     const controller=new AbortController();
-    fetch('/api/marketplace/home-machines',{signal:controller.signal}).then(async response=>{
-      if(!response.ok)throw new Error('Catalogue unavailable');
-      setMachines((await response.json()).machines);
-    }).catch(()=>{if(!controller.signal.aborted)setError(true);});
-    return ()=>controller.abort();
+    let started=false;
+    const load=()=>{
+      if(started)return;started=true;
+      fetch('/api/marketplace/home-machines',{signal:controller.signal}).then(async response=>{
+        if(!response.ok)throw new Error('Catalogue unavailable');
+        const data=await response.json();if(!Array.isArray(data.machines))throw new Error('Catalogue unavailable');
+        startTransition(()=>setMachines(data.machines));
+      }).catch(()=>{if(!controller.signal.aborted)setError(true);});
+    };
+    const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();load();}},{rootMargin:'800px'});
+    if(section.current)observer.observe(section.current);
+    return ()=>{observer.disconnect();controller.abort();};
   },[]);
   const matches=(machines??[]).filter(machine=>
     (category==='All equipment'||machine.category.includes(category))&&
@@ -89,7 +97,7 @@ export default function EquipmentBrowser({onSelect}:{selected:Listing;onSelect:(
     return sort==='low'?a.price-b.price:b.price-a.price;
   });
 
-  return <section className="equipment-showcase" id="home.finder">
+  return <section ref={section} className="equipment-showcase" id="home.finder">
     <div className="section-shell">
       <header className="equipment-heading">
         <h2>Browse lasers</h2>

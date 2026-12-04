@@ -22,7 +22,7 @@ await context.route('**/api/marketplace/**',async route=>{
 async function check(name,fn){try{await fn();checks.push({name,passed:true});console.log('PASS '+name);}catch(error){checks.push({name,passed:false,error:error.message});console.log('FAIL '+name+': '+error.message.split('\n')[0]);}}
 try{
  await page.goto(base,{waitUntil:'networkidle'});
- await check('Homepage inventory loads',async()=>{await page.locator('.equipment-tile').first().waitFor();assert.ok(await page.locator('.equipment-tile').count()>0);});
+ await check('Homepage inventory loads when approached',async()=>{await page.locator('.equipment-showcase').scrollIntoViewIfNeeded();await page.locator('.equipment-tile').first().waitFor();assert.ok(await page.locator('.equipment-tile').count()>0);});
  await check('Equipment menu opens and closes with Escape',async()=>{
   const trigger=page.getByRole('button',{name:'Buy equipment',exact:true});await trigger.click();
   assert.equal(await trigger.getAttribute('aria-expanded'),'true');

@@ -4,6 +4,8 @@ The catalogue renders twelve cards at a time. Search, category, manufacturer, co
 
 Currency formatting reuses one Intl formatter. Normalised card data and filter options are memoised, and live inventory updates use a React transition. No inventory classification or publication status is changed by this release.
 
+The homepage equipment rail starts loading when it comes within 800 pixels of the viewport. Its scroll controls update React state only when their enabled state changes, avoiding repeated full-rail renders while scrolling. The shop itself continues to load current inventory immediately.
+
 The first-visit indicator is decorative, adds no network request, never intercepts input, and is limited to 800 milliseconds. Session storage prevents repeats within a tab. Reduced motion, unavailable storage and disabled JavaScript skip it. CSS supplies a dismissal fallback if application scripts fail. The privacy page explains browser storage.
 
 The enforced CSP restricts external resource origins and disallows script attributes, objects and framing. Inline scripts and styles remain permitted to support the statically generated Next.js pages; this is not a nonce-based strict CSP. PayPal destinations are allowlisted. No marketing or analytics services were added.
