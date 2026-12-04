@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import {useEffect,useState} from 'react';
 import {ArrowUpRight,Plus,Check,ClipboardCheck,FileText,Layers,Camera,Mail,BookOpen,Play,MessageSquare} from 'lucide-react';
 import {Listing,money} from '@/lib/listings';
@@ -13,7 +14,7 @@ export function Selling(){
  ];
  return <section id="home.sell" className="seller-showcase" aria-labelledby="seller-showcase-title">
   <BeamAtmosphere/><div className="section-shell seller-showcase-inner">
-   <figure className="seller-art-stage"><div className="studio-halo" aria-hidden="true"/><div className="seller-light-orbit" aria-hidden="true"/><img className="seller-showcase-art" src="/images/laser-studio-2026.webp" width={933} height={1400} alt="Illustration of an unbranded professional laser machine in silver with blue accents" loading="lazy" decoding="async"/><figcaption>New possibilities for good equipment.</figcaption></figure>
+   <figure className="seller-art-stage"><div className="studio-halo" aria-hidden="true"/><div className="seller-light-orbit" aria-hidden="true"/><Image className="seller-showcase-art" src="/images/laser-studio-2026.webp" width={933} height={1400} sizes="(max-width: 760px) 90vw, 460px" alt="Illustration of an unbranded professional laser machine in silver with blue accents"/><figcaption>New possibilities for good equipment.</figcaption></figure>
    <div className="seller-showcase-copy">
     <Label>MAKE ROOM FOR WHAT’S NEXT</Label>
     <h2 id="seller-showcase-title">Sell your laser<br/><em>with the details ready.</em></h2>

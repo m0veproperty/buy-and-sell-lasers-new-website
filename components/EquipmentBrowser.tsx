@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,ArrowUpRight,Grid2X2,ImageIcon,Layers,Search,SlidersHorizontal,Sparkles,Target,Waves,Zap} from 'lucide-react';
@@ -43,7 +44,7 @@ function MachineRail({title,machines,featured,onSelect}:{title:string;machines:H
           const spotlight=listings.find(item=>item.id===machine.spotlight);
           return <article className="equipment-tile" key={machine.id}>
             <div className="equipment-photo">
-              {machine.image?<img src={machine.image} alt={machine.title} loading="lazy" width={400} height={260}/>:<ImageIcon size={38} aria-hidden="true"/>}
+              {machine.image?<Image src={machine.image} alt={machine.title} width={400} height={260} sizes="(max-width: 600px) 85vw, 400px"/>:<ImageIcon size={38} aria-hidden="true"/>}
               {featured&&index===0&&<span className="equipment-ribbon"><Sparkles size={14}/> Featured</span>}
             </div>
             <div className="equipment-tile-content">
@@ -52,7 +53,7 @@ function MachineRail({title,machines,featured,onSelect}:{title:string;machines:H
               {machine.description&&<p>{machine.description}</p>}
               <div className="equipment-tile-bottom">
                 {machine.price!==null?<span><strong>{money(machine.price)}</strong> <small>asking price</small></span>:<small>Price on enquiry</small>}
-                {machine.href&&<a href={machine.href.replace(/\/$/,'')} aria-label={'View '+machine.title}>{featured&&<span>View listing</span>}<ArrowRight size={20}/></a>}
+                {machine.href&&<a href={machine.href.replace(/\/$/,'')} aria-label={'View listing: '+machine.title}>{featured&&<span>View listing</span>}<ArrowRight size={20}/></a>}
               </div>
               {spotlight&&<a className="equipment-inspect" href="#home.inspect" onClick={()=>onSelect(spotlight)}>Inspect machine</a>}
             </div>

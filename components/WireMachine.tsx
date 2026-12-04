@@ -1,14 +1,17 @@
 'use client';
-import {useEffect,useRef} from 'react';
+import Image from 'next/image';
+import {useEffect,useRef,useState} from 'react';
 import type {BufferGeometry} from 'three';
 
-export default function WireMachine({progress}:{progress:number}){
+export default function WireMachine({progress,active=false}:{progress:number;active?:boolean}){
+ const [activated,setActivated]=useState(false);
+ useEffect(()=>{if(active)setActivated(true);},[active]);
  const host=useRef<HTMLDivElement>(null);
  const control=useRef<((angle:number)=>void)|null>(null);
  const latest=useRef(progress);latest.current=progress;
  useEffect(()=>{control.current?.(progress);},[progress]);
  useEffect(()=>{
-  const el=host.current;if(!el)return;
+  const el=host.current;if(!el||!activated)return;
   let stopped=false,cleanup=()=>{};
   import('three').then(async T=>{
    const {RoundedBoxGeometry}=await import('three/examples/jsm/geometries/RoundedBoxGeometry.js');
@@ -96,8 +99,8 @@ export default function WireMachine({progress}:{progress:number}){
     model.children.forEach((child,i)=>{child.position.copy(originals[i]);child.position.y+=Math.sign(originals[i].y)*explode*.48;if(Math.abs(originals[i].x)>.7)child.position.x+=Math.sign(originals[i].x)*explode*.25;});
     model.scale.setScalar(1-explode*.1);scan.position.y=-2.1+turn*4.4;scan.visible=p>.22&&p<.88;render();
    };
-   const tick=(time:number)=>{raf=0;if(stopped||reduced.matches||document.hidden||!inView||latest.current>=.35)return;if(lastTime)idleTime+=Math.min(.05,(time-lastTime)/1000);lastTime=time;setProgress(latest.current);raf=requestAnimationFrame(tick);};
-   const resume=()=>{lastTime=0;if(!raf&&!reduced.matches&&!document.hidden&&inView&&latest.current<.35)raf=requestAnimationFrame(tick);};
+   const tick=(time:number)=>{raf=0;if(stopped||reduced.matches||document.hidden||!inView||latest.current<=.18||latest.current>=.35)return;if(lastTime)idleTime+=Math.min(.05,(time-lastTime)/1000);lastTime=time;setProgress(latest.current);raf=requestAnimationFrame(tick);};
+   const resume=()=>{lastTime=0;if(!raf&&!reduced.matches&&!document.hidden&&inView&&latest.current>.18&&latest.current<.35)raf=requestAnimationFrame(tick);};
    control.current=(p)=>{setProgress(p);resume();};
    const visibility=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;if(inView)resume();});visibility.observe(el);
    const preference=()=>{setProgress(latest.current);resume();};
@@ -106,6 +109,6 @@ export default function WireMachine({progress}:{progress:number}){
    cleanup=()=>{cancelAnimationFrame(raf);observer.disconnect();visibility.disconnect();reduced.removeEventListener('change',preference);document.removeEventListener('visibilitychange',resume);control.current=null;scene.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.LineSegments){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});shadowTexture.dispose();renderer.dispose();renderer.domElement.remove();};
   }).catch(()=>{el.dataset.status='fallback';});
   return()=>{stopped=true;cleanup();};
- },[]);
- return <div className="sculpture wire-sculpture"><div className="sculpture-canvas" ref={host} role="img" aria-label="Scroll-controlled detailed wireframe laser machine with optical coils, circuit boards, cooling modules and handpiece" data-status="loading"><svg className="sculpture-fallback" viewBox="0 0 500 600" aria-hidden="true"><g fill="none" stroke="#4378b5" strokeWidth="1.5"><rect x="170" y="205" width="160" height="280" rx="30"/><rect x="155" y="140" width="190" height="130" rx="23"/><rect x="171" y="158" width="158" height="90" rx="12"/><path d="M330 260C440 270 440 510 363 470S390 330 390 300M180 310H320M180 340H320M180 370H320M180 400H320M180 430H320M200 270V480M230 270V480M260 270V480M290 270V480"/><rect x="148" y="480" width="204" height="26" rx="10"/></g></svg></div></div>;
+ },[activated]);
+ return <div className="sculpture wire-sculpture"><div className="sculpture-canvas" ref={host} role="img" aria-label="Scroll-controlled detailed wireframe laser machine with optical coils, circuit boards, cooling modules and handpiece" data-status="loading"><Image className="sculpture-fallback" src="/images/wire-machine-poster.webp" alt="" width={1094} height={912} sizes="(max-width: 760px) 100vw, 60vw" priority fetchPriority="high"/></div></div>;
 }

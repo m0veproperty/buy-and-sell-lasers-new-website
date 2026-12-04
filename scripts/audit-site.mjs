@@ -11,7 +11,13 @@ mkdirSync(output,{recursive:true});
 const browser=await chromium.launch({headless:true,channel:'msedge'});
 const context=await browser.newContext({viewport:{width:1440,height:1000}});
 const page=await context.newPage();
-const paths=[...new Set([...publicPages.map(x=>x.path),...categories.map(x=>x.path.replace(/\/$/,'')),...listings.filter(x=>x.id!=='vcombo').map(x=>x.path.replace(/\/$/,'')),...guides.map(x=>'/'+x.slug),'/authors/karolina-nowak'])];
+const sitemapPaths=[];
+const sitemap=await (await fetch(base+'/sitemap.xml')).text();
+for(const section of [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)){
+ const xml=await (await fetch(base+section)).text();
+ sitemapPaths.push(...[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
+}
+const paths=[...new Set([...sitemapPaths,...publicPages.map(x=>x.path),...categories.map(x=>x.path.replace(/\/$/,'')),...listings.filter(x=>x.id!=='vcombo').map(x=>x.path.replace(/\/$/,'')),...guides.map(x=>'/'+x.slug),'/authors/karolina-nowak'])];
 const results=[],links=new Set(),assets=new Set(),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 for(const path of paths){
@@ -36,6 +42,11 @@ for(const path of paths){
  }
  const {links:_,assets:__,...saved}=data;results.push({path,status:response.status(),...saved,issues});
 }
+for(const key of ['title','description']){
+ const groups=new Map();
+ for(const result of results){const group=groups.get(result[key])||[];group.push(result);groups.set(result[key],group);}
+ for(const group of groups.values())if(group.length>1)for(const result of group)result.issues.push('duplicate '+key);
+}
 const linkResults=[];
 for(const path of links){if(!path||path.startsWith('/api/'))continue;const r=await context.request.get(base+path,{maxRedirects:0});linkResults.push({path,status:r.status(),location:r.headers().location});}
 const assetResults=[];
@@ -53,3 +64,4 @@ const report={base,checkedAt:new Date().toISOString(),pages:results,links:linkRe
 writeFileSync(output+'/site-audit.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify({pages:results.length,pageIssues:results.filter(x=>x.issues.length),brokenLinks:linkResults.filter(x=>x.status>=400),redirectedLinks:linkResults.filter(x=>x.status>=300&&x.status<400),brokenAssets:assetResults.filter(x=>x.status>=400),mobileIssues:mobile.filter(x=>x.overflow||x.brokenImages.length),errors,notFoundStatus:notFound.status()},null,2));
 await browser.close();
+if(results.some(x=>x.issues.length)||linkResults.some(x=>x.status>=300)||assetResults.some(x=>x.status>=400)||mobile.some(x=>x.overflow||x.brokenImages.length)||errors.length||notFound.status()!==404)process.exitCode=1;

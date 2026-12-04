@@ -1,4 +1,7 @@
 .guide-editorial-header{padding-top:22px;padding-bottom:0;max-width:1160px}
+.magic-rings-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-origin:center}
+@media(max-width:760px){.wire-sculpture img.sculpture-fallback{object-fit:cover}}
+.site-footer .footer-top>p,.site-footer .footer-links>div>span,.site-footer .footer-bottom span{color:#4b617e}
 /* Keep secondary copy readable on the existing pale page backgrounds. */
 .interior-site .breadcrumbs,.interior-site .breadcrumbs a,.interior-site .breadcrumbs span{color:#4b617e}
 .interior-site .interior-footer p,.interior-site .interior-footer div>span,.interior-site .interior-footer small{color:#4b617e}

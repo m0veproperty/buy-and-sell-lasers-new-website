@@ -9,9 +9,9 @@ const browser=await chromium.launch({headless:true,channel:'msedge'});
 const context=await browser.newContext({viewport:{width:1440,height:1000}});
 const page=await context.newPage();
 const results=[];
-for(const path of ['/authors/karolina-nowak','/blog','/laser-hair-removal-machine-cost-uk','/laser-hair-removal-machines/aw3-schnelle-ultra-2024','/contact','/shop','/laser-hair-removal-machines','/sell-your-laser','/about','/editorial-policy','/privacy-policy']) {
+for(const path of ['/','/authors/karolina-nowak','/blog','/laser-hair-removal-machine-cost-uk','/laser-hair-removal-machines/aw3-schnelle-ultra-2024','/contact','/shop','/laser-hair-removal-machines','/sell-your-laser','/about','/editorial-policy','/privacy-policy']) {
  await page.goto(base+path,{waitUntil:'networkidle'});
- const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+ const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
  results.push({path,violations:audit.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
 }
 await page.setViewportSize({width:390,height:844});
@@ -38,3 +38,4 @@ const report={base,results,interactions:{menuOpened,menuClosed,focusRestored,toc
 writeFileSync(output+'/accessibility.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify(report,null,2));
 await browser.close();
+if(results.some(x=>x.violations.length)||!menuOpened||!menuClosed||!focusRestored||!tocClosed||!galleryOpened||!galleryClosed||!enquiryVisible||serverWords<1100)process.exitCode=1;

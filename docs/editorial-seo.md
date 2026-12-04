@@ -33,7 +33,11 @@ No optional tracking integration was introduced. Reassess consent before adding 
 
 ## Browser checks
 
-`scripts/audit-site.mjs` checks 47 core public pages, internal links, images, metadata, JSON-LD, article body counts, mobile reflow and a genuine 404. `scripts/accessibility-audit.mjs` checks representative templates with axe and exercises keyboard/menu/gallery/enquiry behavior. Both use locally installed Microsoft Edge through Playwright. Set `AUDIT_BASE` to a local or deployed URL and `AUDIT_OUTPUT` to an audit directory. Defaults write outside the repository to `../audit`.
+`scripts/audit-site.mjs` discovers all sitemap URLs as well as the core public routes, then checks internal links, images, unique titles/descriptions, metadata, JSON-LD, article body counts, mobile reflow and a genuine 404. `scripts/accessibility-audit.mjs` checks 12 representative templates, including the homepage, with axe WCAG 2 A/AA and 2.1 A/AA rules and exercises keyboard/menu/gallery/enquiry behavior. Both fail with a nonzero exit code when an assertion fails. They use locally installed Microsoft Edge through Playwright. Set `AUDIT_BASE` to a local or deployed URL and `AUDIT_OUTPUT` to an audit directory. Defaults write outside the repository to `../audit`.
+
+`scripts/functional-audit.mjs` checks 19 browsing, filtering, sorting, saved-listing, gallery, validation, seller-draft, keyboard and responsive interactions. It blocks non-read marketplace API requests and fails if one is attempted. It never submits an enquiry, creates an account or charges a payment. `AUDIT_INVENTORY_URL` optionally supplies the public inventory feed for a local-only test fixture; omit it when validating production.
+
+The homepage initially displays a WebP captured from its existing machine artwork, loading the interactive Three.js scene after scrolling. Reduced-motion visits retain the image. Decorative opening rings use SVG. Equipment, inspection and seller images use responsive delivery. Latin font subsets preserve the original font names, licensing metadata and variable weights; full font files remain as fallback for characters outside the subset. Recreate subsets with fontTools pyftsubset using `U+0000-024F,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-21FF`, all layout features and all name records.
 
 `scripts/check-external.mjs` checks article source URLs. A 403 may indicate automated-request blocking rather than a removed resource; inspect before replacing a valid citation.
 
