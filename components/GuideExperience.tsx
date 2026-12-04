@@ -1,17 +1,32 @@
-import {ArrowRight,ArrowUpRight,BookOpen,CheckCircle2,Headphones,Layers3} from 'lucide-react';
-import {guides} from '@/lib/guides';
+import Image from 'next/image';
+import {ArrowUpRight,BookOpen,Headphones} from 'lucide-react';
+import {guides,readingMinutes,articleSchema} from '@/lib/guides';
 import {editorialSources} from '@/lib/editorial-articles';
+import {karolina} from '@/lib/authors';
+import {formatDate} from '@/lib/site';
+import StructuredData,{BreadcrumbSchema} from './StructuredData';
+import {AuthorBiography} from './AuthorProfile';
 
 export default function GuideExperience({slug}:{slug:string}){
-  const guide=guides.find(item=>item.slug===slug)!;
-  const words=guide.title.trim().split(' '),last=words.pop();
-  const related=guides.filter(item=>item.slug!==slug&&item.tag===guide.tag).slice(0,3);
-  const base=process.env.SITE_URL||'https://buy-and-sell-lasers-new-website.vercel.app';
-  const schema=guide.publishedAt?JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:guide.title,description:guide.subtitle,keywords:guide.keyword,datePublished:guide.publishedAt,author:{'@type':'Organization',name:'Buy & Sell Lasers'},publisher:{'@type':'Organization',name:'Buy & Sell Lasers'},mainEntityOfPage:new URL(`/${guide.slug}/`,base).toString(),image:new URL(`/images/${guide.image}.webp`,base).toString()}).replace(/</g,'\\u003c'):null;
-  return <div className="guide-v2">{schema&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:schema}}/>}<section className="guide-v2-hero" style={guide.original?undefined:{backgroundImage:`url('/images/${guide.image}.webp')`}}><div className="page-width"><nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog/">Buying guides</a><span>/</span><span>{guide.title}</span></nav><p className="eyebrow">{guide.tag}</p><h1>{words.join(' ')} <em>{last}</em></h1><p>{guide.subtitle}</p><div className="guide-v2-meta"><span><BookOpen size={16}/> Practical guide</span><span>{guide.sections.length} sections</span>{guide.publishedAt&&<span>Published {new Date(guide.publishedAt).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</span>}</div></div></section>
-    <div className="page-width guide-v2-layout"><aside><div className="guide-v2-toc"><p>ON THIS PAGE</p>{guide.sections.map(([title],index)=><a href={`#section-${index}`} key={title}><span>{String(index+1).padStart(2,'0')}</span>{title}</a>)}</div><div className="guide-v2-help"><Headphones size={23}/><h2>Need help finding the right machine?</h2><p>Tell us what you are looking for and we can point you to the right place.</p><a href="/contact/">Get in touch <ArrowUpRight size={15}/></a></div></aside>
-      <article className="guide-v2-article">{guide.sections.map(([title,body],index)=><section id={`section-${index}`} key={title}><span className="guide-v2-number">{String(index+1).padStart(2,'0')}</span><h2>{title}</h2>{body.split(/\n\n+/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}{index===1&&<div className="guide-v2-media"><img src={`/images/${guide.image}.webp`} alt={guide.original?'Equipment detail from a marketplace listing':'Illustration of unbranded clinic equipment'} width="900" height="520" loading="lazy"/><div><Layers3 size={24}/><strong>{guide.original?'Keep the exact machine in focus.':'Compare the actual machine.'}</strong><span>{guide.original?'Ask for details and records that identify the equipment being offered.':'Illustrative image. Check photographs, options and records for the machine you are considering.'}</span></div></div>}{index===3&&<div className="guide-v2-callout"><CheckCircle2 size={20}/><p>Record what you can confirm, what still needs checking and what you agree with the other party.</p></div>}</section>)}
-      <div className="guide-v2-source"><BookOpen size={20}/><div><p>{guide.original?'Check the exact manufacturer’s information and seek qualified advice where needed.':'Sources and further reading. Manufacturer pages describe their products and may contain marketing claims; check the exact machine and current UK documentation before buying.'}</p>{!guide.original&&<ul>{guide.sources.map(id=>editorialSources[id]).filter(Boolean).map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} <ArrowUpRight size={14}/></a></li>)}</ul>}</div></div>{related.length>0&&<div className="guide-v2-related"><h2>Read next</h2>{related.map(item=><a href={`/${item.slug}/`} key={item.slug}>{item.title}<ArrowUpRight size={15}/></a>)}</div>}</article></div>
-    <section className="guide-v2-next page-width"><div><p className="eyebrow">READY FOR THE NEXT STEP?</p><h2>Explore pre-owned laser equipment.</h2><p>Compare real listings, models and the details that matter to your clinic.</p><a href={guide.tag==='SELLING'?'/sell-your-laser/':'/shop/'}>{guide.tag==='SELLING'?'Prepare your listing':'Explore equipment'} <ArrowRight size={17}/></a></div></section>
-  </div>;
+ const guide=guides.find(item=>item.slug===slug)!;
+ const related=[...guides.filter(item=>item.slug!==slug&&item.tag===guide.tag),...guides.filter(item=>item.slug!==slug&&item.tag!==guide.tag)].slice(0,3);
+ return <div className="guide-v2 guide-editorial">
+  <StructuredData data={articleSchema(guide)}/>
+  <BreadcrumbSchema items={[{name:'Home',path:'/'},{name:'Buying guides',path:'/blog'},{name:guide.title,path:`/${guide.slug}`}]}/>
+  <header className="guide-editorial-header page-width">
+   <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Buying guides</a><span aria-hidden="true">/</span><span aria-current="page">{guide.tag.toLowerCase()}</span></nav>
+   <p className="eyebrow">{guide.tag}</p><h1>{guide.title}</h1><p className="guide-standfirst">{guide.subtitle}</p>
+   <div className="article-byline"><a href={karolina.path.replace(/\/$/,'')||'/'} className="byline-person"><Image src={karolina.image} alt="" width={52} height={52}/><span>By <strong>{karolina.name}</strong><small>{karolina.role}</small></span></a><div className="article-dates"><span>Last updated <time dateTime={guide.modifiedAt}>{formatDate(guide.modifiedAt)}</time></span>{guide.publishedAt&&<span>Published <time dateTime={guide.publishedAt}>{formatDate(guide.publishedAt)}</time></span>}<span>{readingMinutes(guide)} min read</span></div></div>
+   <figure className="article-feature"><Image src={`/images/${guide.image}.webp`} alt={guide.imageAlt} width={guide.imageWidth} height={guide.imageHeight} sizes="(max-width: 760px) 100vw, 1100px" priority/><figcaption>{guide.imageCaption}</figcaption></figure>
+  </header>
+  <div className="page-width guide-v2-layout">
+   <aside><details className="article-contents" open><summary>On this page</summary><nav aria-label="Article contents">{guide.sections.map(([heading],index)=><a href={`#section-${index}`} key={heading}><span>{String(index+1).padStart(2,'0')}</span>{heading}</a>)}</nav></details><div className="guide-v2-help"><Headphones size={23}/><h2>Looking for equipment?</h2><p>Compare the specification, condition and records of real listings.</p><a href="/shop">Browse equipment <ArrowUpRight size={15}/></a></div></aside>
+   <article className="guide-v2-article" aria-label={guide.title}>
+    <div className="article-body">{guide.sections.map(([heading,body],index)=><section id={`section-${index}`} key={heading}><span className="guide-v2-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span><h2>{heading}</h2>{body.split(/\n\n+/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</section>)}</div>
+    <section className="guide-v2-source" aria-labelledby="article-sources"><BookOpen size={20}/><div><h2 id="article-sources">Sources and further reading</h2><p>Manufacturer material describes product families and may contain marketing claims. Confirm the exact machine and current UK documentation. Equipment purchasing guidance does not replace clinical assessment, operator training or professional advice.</p>{guide.sources.length>0?<ul>{guide.sources.map(id=>editorialSources[id]).filter(Boolean).map(source=><li key={source.url}><a href={source.url}>{source.label}</a></li>)}</ul>:<p>Use the manufacturer’s instructions and service records for the specific machine. <a href="/editorial-policy">Read our editorial approach</a>.</p>}</div></section>
+    <AuthorBiography/>
+    <section className="guide-v2-related"><h2>Continue reading</h2>{related.map(item=><a href={`/${item.slug}`} key={item.slug}>{item.title}<ArrowUpRight size={15}/></a>)}</section>
+   </article>
+  </div>
+ </div>;
 }

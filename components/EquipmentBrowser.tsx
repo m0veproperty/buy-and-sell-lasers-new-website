@@ -48,11 +48,11 @@ function MachineRail({title,machines,featured,onSelect}:{title:string;machines:H
             </div>
             <div className="equipment-tile-content">
               <div className="equipment-meta">{machine.category[0]&&<span>{machine.category[0]}</span>}<small>{machine.year}</small></div>
-              <h4>{machine.href?<a href={machine.href}>{machine.title}</a>:machine.title}</h4>
+              <h4>{machine.href?<a href={machine.href.replace(/\/$/,'')}>{machine.title}</a>:machine.title}</h4>
               {machine.description&&<p>{machine.description}</p>}
               <div className="equipment-tile-bottom">
                 {machine.price!==null?<span><strong>{money(machine.price)}</strong> <small>asking price</small></span>:<small>Price on enquiry</small>}
-                {machine.href&&<a href={machine.href} aria-label={'View '+machine.title}>{featured&&<span>View listing</span>}<ArrowRight size={20}/></a>}
+                {machine.href&&<a href={machine.href.replace(/\/$/,'')} aria-label={'View '+machine.title}>{featured&&<span>View listing</span>}<ArrowRight size={20}/></a>}
               </div>
               {spotlight&&<a className="equipment-inspect" href="#home.inspect" onClick={()=>onSelect(spotlight)}>Inspect machine</a>}
             </div>
@@ -107,7 +107,7 @@ export default function EquipmentBrowser({onSelect}:{selected:Listing;onSelect:(
       </div>
       <div id="home.listings">
         {!machines&&!error&&<p role="status">Loading machines…</p>}
-        {error&&<p role="status">The homepage inventory is temporarily unavailable. <a href="/shop/">Browse the shop</a>.</p>}
+        {error&&<p role="status">The homepage inventory is temporarily unavailable. <a href="/shop">Browse the shop</a>.</p>}
         {machines&&<>
           <MachineRail title="Featured listings" machines={matches.filter(machine=>machine.featured)} featured onSelect={onSelect}/>
           <MachineRail title="More lasers" machines={matches.filter(machine=>!machine.featured)} featured={false} onSelect={onSelect}/>

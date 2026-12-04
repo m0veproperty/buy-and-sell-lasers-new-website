@@ -1,0 +1,40 @@
+# Editorial and SEO publishing
+
+The December 4, 2026 release expands all 24 guides, introduces Karolina Nowak's author profile and applies the relevant requirements from https://website-seo-and-implementation-requ.vercel.app/. Existing marketplace, payment and operator workflows remain in place.
+
+## Editing an article
+
+1. Edit the article's paragraphs in `lib/guide-content.json`. Body prose must contain 1,100–1,500 whitespace-delimited words; headings, captions, sources and biographies do not count. Avoid adding repetitive text simply to reach a threshold.
+2. Maintain the title, description, source IDs and dates in `lib/guide-metadata.json`. Change `modifiedAt` only after a material article update. Preserve known `publishedAt` dates. Four migrated guides have no reliable original publication date, so they intentionally omit it.
+3. Put a distinct, appropriately licensed image in `public/images/guides/` using the article slug. Supply dimensions, meaningful alternative text and an accurate illustrative/archive caption in `lib/guide-media.json`. Use WebP or another supported modern format. Preserve original licensed assets and provenance separately; do not remove attribution or rights metadata to obscure ownership.
+4. `lib/authors.ts` is the single author record. The supplied biography and portrait identify Karolina as Marketing and Brand Manager, with a De Montfort University master's degree in Computer Sciences. Do not add clinical qualifications or endorsements without evidence.
+5. Source IDs resolve through `lib/editorial-articles.ts`. Prefer current manufacturer documents and primary UK guidance. Verify factual claims and distinguish asking prices, quotes and hypothetical examples.
+6. Run `npm run test:seo`, `npm run check`, `npm run test:backend` and `npm run build`. The build automatically runs the editorial/SEO gate. Existing GitHub Actions also run the checks.
+
+The gate checks word bounds, image uniqueness by SHA-256, minimum image dimensions, missing assets, captions, author linkage, date ordering, canonical formatting, XML escaping, and redirect loops. It does not establish factual accuracy, image rights or clinical appropriateness; those remain editorial responsibilities.
+
+## Crawl and metadata architecture
+
+The canonical origin is the verified `https://www.buyandselllasers.com`. URLs omit trailing slashes except the root. Production canonicals never derive from a Vercel preview hostname or a stale environment variable. Preview deployments are noindex and disallow crawling.
+
+`/sitemap.xml` indexes five sections: pages, articles, categories, authors and equipment. Equipment uses the same publication rules as the public catalogue, excludes private drafts and deduplicates canonical URLs. Only evidence-backed last-modified dates are emitted. Article and author image URLs appear in the XML image extension. Robots.txt references the index.
+
+Per-page metadata supplies canonical URLs, titles, descriptions and sharing cards. JSON-LD includes Organization, WebSite, BlogPosting, Person/ProfilePage, BreadcrumbList, the blog collection and factual Product records. Product records intentionally omit unverified offers, ratings and reviews. Rich-result eligibility is not guaranteed.
+
+Known legacy paths are permanent redirects in `lib/legacy-redirects.json`. Do not redirect every unknown URL to the homepage: unknown pages must return a real 404. Redirect a retired page only to a relevant replacement. Sitemap alias URLs and the singular author URL redirect to their canonical equivalents.
+
+## Images, caching and security
+
+The release reuses 24 distinct existing project images, exported as descriptive WebP files, plus the user-supplied author portrait. Original assets remain in the repository. Article images use responsive Next Image delivery, explicit dimensions and a prioritised lead image. Decorative author thumbnails have empty alt text where the adjacent linked name supplies the accessible label.
+
+Vercel serves images and static assets through its CDN. Unversioned `/images/` files receive a one-hour revalidation policy; framework-hashed assets retain framework caching. Private API data remains no-store. The framework identification header is disabled. An enforced CSP restricts objects, base URIs and framing; the broader script/connect policy remains report-only pending complete payment-provider observation. Do not claim full CSP enforcement.
+
+No optional tracking integration was introduced. Reassess consent before adding analytics, advertising cookies or third-party marketing scripts. Existing essential account cookies and device-local saved listings do not justify inventing a nonfunctional consent banner.
+
+## Browser checks
+
+`scripts/audit-site.mjs` checks 47 core public pages, internal links, images, metadata, JSON-LD, article body counts, mobile reflow and a genuine 404. `scripts/accessibility-audit.mjs` checks representative templates with axe and exercises keyboard/menu/gallery/enquiry behavior. Both use locally installed Microsoft Edge through Playwright. Set `AUDIT_BASE` to a local or deployed URL and `AUDIT_OUTPUT` to an audit directory. Defaults write outside the repository to `../audit`.
+
+`scripts/check-external.mjs` checks article source URLs. A 403 may indicate automated-request blocking rather than a removed resource; inspect before replacing a valid citation.
+
+After release, crawl every sitemap URL on production, check redirect destinations and confirm the deployed commit in Vercel. Search Console indexing, real-user Core Web Vitals, assistive-technology sessions, legal review and email/payment delivery require their own evidence; local browser tests do not establish these outcomes.

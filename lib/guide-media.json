@@ -1,0 +1,170 @@
+{
+  "laser-hair-removal-machine-cost-uk": {
+    "image": "guides/laser-hair-removal-machine-cost-uk",
+    "imageAlt": "Illustration of a laser console and treatment handpiece",
+    "imageCaption": "Illustrative clinic equipment; not a photograph of a quoted model.",
+    "imageWidth": 1500,
+    "imageHeight": 844
+  },
+  "best-professional-laser-hair-removal-machines": {
+    "image": "guides/best-professional-laser-hair-removal-machines",
+    "imageAlt": "Illustration of professional hair-removal equipment",
+    "imageCaption": "Illustrative equipment. Compare the configuration of each shortlisted model.",
+    "imageWidth": 960,
+    "imageHeight": 1200
+  },
+  "ipl-vs-laser-hair-removal-machines": {
+    "image": "guides/ipl-vs-laser-hair-removal-machines",
+    "imageAlt": "Illustration of an IPL console with its applicator",
+    "imageCaption": "Illustrative IPL equipment; capabilities depend on the actual machine.",
+    "imageWidth": 960,
+    "imageHeight": 1200
+  },
+  "used-cosmetic-laser-machine-valuation": {
+    "image": "guides/used-cosmetic-laser-machine-valuation",
+    "imageAlt": "Illustration accompanying an aesthetic equipment valuation guide",
+    "imageCaption": "Editorial illustration; valuations depend on the actual machine and sale evidence.",
+    "imageWidth": 1500,
+    "imageHeight": 844
+  },
+  "best-professional-tattoo-removal-machines": {
+    "image": "guides/best-professional-tattoo-removal-machines",
+    "imageAlt": "Illustration of equipment for a tattoo-removal clinic",
+    "imageCaption": "Illustrative equipment; the shortlist is not a comparative clinical trial.",
+    "imageWidth": 1500,
+    "imageHeight": 844
+  },
+  "professional-tattoo-removal-machine-cost": {
+    "image": "guides/professional-tattoo-removal-machine-cost",
+    "imageAlt": "Quanta Q-Plus laser and articulated delivery arm from the marketplace archive",
+    "imageCaption": "Marketplace archive photograph of a Quanta Q-Plus, used as an equipment example.",
+    "imageWidth": 1125,
+    "imageHeight": 1500
+  },
+  "picosecond-vs-q-switched-lasers-tattoo-removal": {
+    "image": "guides/picosecond-vs-q-switched-lasers-tattoo-removal",
+    "imageAlt": "Cynosure Revlite laser from a marketplace listing",
+    "imageCaption": "Marketplace photograph of a Cynosure Revlite; not a photograph of every platform discussed.",
+    "imageWidth": 1000,
+    "imageHeight": 750
+  },
+  "diode-vs-alexandrite-vs-ndyag-lasers": {
+    "image": "guides/diode-vs-alexandrite-vs-ndyag-lasers",
+    "imageAlt": "Close-up illustration of a treatment handpiece for inspection",
+    "imageCaption": "Illustrative handpiece detail; technical checks require the actual equipment.",
+    "imageWidth": 1000,
+    "imageHeight": 667
+  },
+  "new-vs-used-vs-refurbished-laser-machines": {
+    "image": "guides/new-vs-used-vs-refurbished-laser-machines",
+    "imageAlt": "Illustration of an aesthetic console being considered for inspection",
+    "imageCaption": "Illustrative console; condition must be established by inspection and records.",
+    "imageWidth": 1000,
+    "imageHeight": 667
+  },
+  "best-professional-ipl-machines": {
+    "image": "guides/best-professional-ipl-machines",
+    "imageAlt": "Illustration of an IPL treatment system in a clinic",
+    "imageCaption": "Illustrative IPL system; not an endorsement or photograph of a particular shortlisted model.",
+    "imageWidth": 1500,
+    "imageHeight": 844
+  },
+  "professional-ipl-machine-cost": {
+    "image": "guides/professional-ipl-machine-cost",
+    "imageAlt": "Ellipse Light SPT console and handpieces from a marketplace listing",
+    "imageCaption": "Marketplace photograph of an Ellipse Light SPT, used as a configuration example.",
+    "imageWidth": 1000,
+    "imageHeight": 1333
+  },
+  "best-aesthetic-laser-machine-brands": {
+    "image": "guides/best-aesthetic-laser-machine-brands",
+    "imageAlt": "Illustration of an aesthetic equipment console",
+    "imageCaption": "Editorial equipment illustration; brand comparisons require model-specific evidence.",
+    "imageWidth": 1400,
+    "imageHeight": 933
+  },
+  "alma-soprano-ice-vs-platinum-vs-titanium": {
+    "image": "guides/alma-soprano-ice-vs-platinum-vs-titanium",
+    "imageAlt": "Alma Soprano ICE Platinum console and applicator",
+    "imageCaption": "Archive product image of a Soprano ICE Platinum; confirm the edition and applicators of any offered unit.",
+    "imageWidth": 1500,
+    "imageHeight": 863
+  },
+  "lynton-excelight-vs-lumina": {
+    "image": "guides/lynton-excelight-vs-lumina",
+    "imageAlt": "Lynton EXCELIGHT equipment from the marketplace archive",
+    "imageCaption": "Marketplace archive photograph of an EXCELIGHT; not a photograph of a LUMINA configuration.",
+    "imageWidth": 1125,
+    "imageHeight": 1500
+  },
+  "are-multifunctional-aesthetic-machines-worth-buying": {
+    "image": "guides/are-multifunctional-aesthetic-machines-worth-buying",
+    "imageAlt": "Multifunctional aesthetic platform from the marketplace image archive",
+    "imageCaption": "Archive equipment photograph used to illustrate a multifunctional configuration, not a current sale offer.",
+    "imageWidth": 1000,
+    "imageHeight": 1333
+  },
+  "best-body-contouring-machines-for-clinics": {
+    "image": "guides/best-body-contouring-machines-for-clinics",
+    "imageAlt": "Illustration of body-contouring equipment in a clinic",
+    "imageCaption": "Illustrative equipment; the technologies discussed address different treatment goals.",
+    "imageWidth": 1500,
+    "imageHeight": 844
+  },
+  "hifu-vs-radiofrequency-skin-tightening-machines": {
+    "image": "guides/hifu-vs-radiofrequency-skin-tightening-machines",
+    "imageAlt": "Illustration of an aesthetic skin-treatment console and applicators",
+    "imageCaption": "Illustrative skin-treatment equipment; not a photograph of a particular HIFU or RF model.",
+    "imageWidth": 960,
+    "imageHeight": 1200
+  },
+  "laser-hair-removal-machine-roi-calculation": {
+    "image": "guides/laser-hair-removal-machine-roi-calculation",
+    "imageAlt": "Illustration of a clinic interior for equipment investment planning",
+    "imageCaption": "Editorial clinic illustration; financial examples are hypothetical.",
+    "imageWidth": 1400,
+    "imageHeight": 933
+  },
+  "buying-vs-leasing-aesthetic-laser-equipment": {
+    "image": "guides/buying-vs-leasing-aesthetic-laser-equipment",
+    "imageAlt": "Illustration of a professional aesthetic machine",
+    "imageCaption": "Illustrative equipment used for the buying and leasing comparison.",
+    "imageWidth": 900,
+    "imageHeight": 900
+  },
+  "sell-aesthetic-equipment-clinic-closing": {
+    "image": "guides/sell-aesthetic-equipment-clinic-closing",
+    "imageAlt": "Illustration of a laser console in a clinic studio",
+    "imageCaption": "Editorial clinic illustration; no particular clinic closure is depicted.",
+    "imageWidth": 933,
+    "imageHeight": 1400
+  },
+  "how-to-buy-a-pre-owned-cosmetic-laser-safely": {
+    "image": "guides/how-to-buy-a-pre-owned-cosmetic-laser-safely",
+    "imageAlt": "Detail of an AW3 Schnelle Ultra machine from a marketplace listing",
+    "imageCaption": "Marketplace photograph of an AW3 machine; inspect the actual unit before purchasing.",
+    "imageWidth": 1000,
+    "imageHeight": 1333
+  },
+  "purchasing-a-second-hand-laser-machine": {
+    "image": "guides/purchasing-a-second-hand-laser-machine",
+    "imageAlt": "AW3 Schnelle Ultra console and handpiece from a marketplace listing",
+    "imageCaption": "Marketplace photograph used to illustrate equipment comparison.",
+    "imageWidth": 1000,
+    "imageHeight": 1333
+  },
+  "how-to-sell-your-laser-machine": {
+    "image": "guides/how-to-sell-your-laser-machine",
+    "imageAlt": "Cosmedico Skinpulse console from a marketplace listing",
+    "imageCaption": "Marketplace photograph illustrating how to present the actual equipment for sale.",
+    "imageWidth": 1000,
+    "imageHeight": 1333
+  },
+  "maintaining-and-servicing-your-laser-machines-best-practices": {
+    "image": "guides/maintaining-and-servicing-your-laser-machines-best-practices",
+    "imageAlt": "AW3 console and handpiece shown in a marketplace image",
+    "imageCaption": "Marketplace image of an AW3 machine and handpiece; assess usage information alongside service records.",
+    "imageWidth": 692,
+    "imageHeight": 1500
+  }
+}

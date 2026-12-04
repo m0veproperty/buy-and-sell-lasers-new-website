@@ -23,7 +23,7 @@ export default function SiteContent({content,view}:{content:Content;view:'pages'
     {!matches.length&&<p>No {view} match these filters.</p>}
     <div className="portal-content-list">{matches.map((entry:SiteEntry)=><article className="portal-content-row" key={entry.path}>
       <div><span className="portal-content-group">{entry.group}</span><h3>{entry.title}</h3>{entry.detail&&<p>{entry.detail}</p>}{entry.keyword&&<p className="portal-content-keyword"><strong>Primary keyword:</strong> {entry.keyword}</p>}<small>{entry.path}</small></div>
-      <a href={entry.path} target="_blank" rel="noopener noreferrer" aria-label={`Open ${entry.title} in a new tab`}>View page <ExternalLink size={15}/></a>
+      <a href={entry.path.replace(/\/$/,'')||'/'} target="_blank" rel="noopener noreferrer" aria-label={`Open ${entry.title} in a new tab`}>View page <ExternalLink size={15}/></a>
     </article>)}</div>
   </section>;
 }

@@ -56,7 +56,7 @@ function MachineRow({machine,onSave}:{machine:WordPressMachine;onSave:(classific
       {contact.expires&&<small className="portal-contact">Ends {contact.expires}</small>}</>:<small>—</small>}</td>
     <td><details><summary>Details</summary>
       <div className="portal-media-gallery">{machine.images?.map(src=><a key={src} href={src} target="_blank" rel="noreferrer"><img src={src} alt={machine.title} loading="lazy"/></a>)}</div><p style={{whiteSpace:'pre-wrap'}}>{machine.description||'No description was supplied in the source listing.'}</p><p>Plugin status · {machine.pluginStatus??'Unknown'}<br/>Payment status · {machine.paymentStatus??'Unknown'}</p>
-      {example&&<p><a href={example.path}>New-site catalogue entry</a></p>}
+      {example&&<p><a href={example.path.replace(/\/$/,'')||'/'}>New-site catalogue entry</a></p>}
       <form onSubmit={submit}>
         <label>Classification<select value={label} onChange={e=>setLabel(e.target.value as Classification)}>
           {Object.entries(labels).map(([value,name])=><option value={value} key={value}>{name}</option>)}

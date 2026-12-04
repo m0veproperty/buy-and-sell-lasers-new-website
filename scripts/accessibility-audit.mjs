@@ -1,0 +1,40 @@
+import {chromium} from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import {writeFileSync,mkdirSync} from 'node:fs';
+
+const base=process.env.AUDIT_BASE||'http://127.0.0.1:3101';
+const output=process.env.AUDIT_OUTPUT||'../audit';
+mkdirSync(output,{recursive:true});
+const browser=await chromium.launch({headless:true,channel:'msedge'});
+const context=await browser.newContext({viewport:{width:1440,height:1000}});
+const page=await context.newPage();
+const results=[];
+for(const path of ['/authors/karolina-nowak','/blog','/laser-hair-removal-machine-cost-uk','/laser-hair-removal-machines/aw3-schnelle-ultra-2024','/contact']) {
+ await page.goto(base+path,{waitUntil:'networkidle'});
+ const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+ results.push({path,violations:audit.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
+}
+await page.setViewportSize({width:390,height:844});
+await page.goto(base+'/laser-hair-removal-machine-cost-uk');
+await page.getByRole('button',{name:'Open menu',exact:true}).click();
+const menuOpened=await page.getByRole('button',{name:'Close menu',exact:true}).getAttribute('aria-expanded')==='true';
+await page.keyboard.press('Escape');
+const menuClosed=await page.getByRole('button',{name:'Open menu',exact:true}).getAttribute('aria-expanded')==='false';
+const focusRestored=await page.getByRole('button',{name:'Open menu',exact:true}).evaluate(el=>el===document.activeElement);
+await page.locator('.article-contents summary').click();
+const tocClosed=!(await page.locator('.article-contents').evaluate(el=>el.open));
+await page.goto(base+'/laser-hair-removal-machines/aw3-schnelle-ultra-2024');
+await page.getByRole('button',{name:'Enlarge equipment photograph'}).click();
+const galleryOpened=await page.getByRole('dialog').isVisible();
+await page.keyboard.press('Escape');
+const galleryClosed=!(await page.getByRole('dialog').isVisible());
+await page.getByRole('link',{name:'Message seller'}).click();
+const enquiryVisible=await page.locator('#product-enquiry-form').isVisible();
+const nojs=await browser.newContext({javaScriptEnabled:false});
+const plain=await nojs.newPage();
+await plain.goto(base+'/laser-hair-removal-machine-cost-uk');
+const serverWords=(await plain.locator('.article-body').innerText()).split(/\s+/).length;
+const report={base,results,interactions:{menuOpened,menuClosed,focusRestored,tocClosed,galleryOpened,galleryClosed,enquiryVisible,serverWords}};
+writeFileSync(output+'/accessibility.json',JSON.stringify(report,null,2));
+console.log(JSON.stringify(report,null,2));
+await browser.close();

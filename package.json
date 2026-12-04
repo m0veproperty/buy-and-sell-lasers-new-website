@@ -7,7 +7,9 @@
     "build": "next build --webpack",
     "start": "next start --hostname 127.0.0.1",
     "check": "tsc --noEmit",
-    "test:backend": "node --test --test-isolation=none tests/*.test.mjs"
+    "test:backend": "node --test --test-isolation=none tests/*.test.mjs",
+    "test:seo": "node --test tests/editorial.test.mjs tests/seo.test.mjs",
+    "prebuild": "npm run test:seo"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
@@ -18,6 +20,7 @@
     "three": "0.187.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

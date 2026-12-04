@@ -43,7 +43,7 @@ export default function EquipmentEnquiry({listingId,privateSeller=false,managed=
     <label className="field-label">Clinic or business (optional)<input name="clinic" autoComplete="organization" maxLength={120}/></label>
     <label className="field-label">Suggest a price in GBP (optional)<input name="offerPrice" type="number" inputMode="decimal" min="0.01" max="9999999.99" step="0.01"/><small>This is an enquiry, not a purchase or a binding offer.</small></label>
     <label className="field-label">Message<textarea name="message" required maxLength={5000}/></label>
-    <p className="enquiry-privacy">We use these details to respond to your enquiry. <a href="/privacy-policy/">Privacy policy</a></p>
+    <p className="enquiry-privacy">We use these details to respond to your enquiry. <a href="/privacy-policy">Privacy policy</a></p>
     {message&&<p role="alert">{message}</p>}
     <button className="action" disabled={busy}>{busy?'Sending...':'Send enquiry'}</button>
   </form></div></div>;

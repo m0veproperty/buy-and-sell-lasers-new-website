@@ -1,9 +1,9 @@
 import type {MetadataRoute} from 'next';
+import {absoluteUrl} from '@/lib/site';
 
 export default function robots():MetadataRoute.Robots{
-  const base=process.env.SITE_URL||'https://buy-and-sell-lasers-new-website.vercel.app';
   return {
-    rules:{userAgent:'*',allow:'/',disallow:['/account','/portal','/operator','/api/','/homepage-split-preview']},
-    sitemap:new URL('/sitemap.xml',base).toString()
+    rules:process.env.VERCEL_ENV==='preview'?{userAgent:'*',disallow:'/'}:{userAgent:'*',allow:['/','/api/marketplace/photos/'],disallow:['/account','/portal','/operator','/api/','/homepage-split-preview','/sell-my-laser/']},
+    sitemap:absoluteUrl('/sitemap.xml')
   };
 }

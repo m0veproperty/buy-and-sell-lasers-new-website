@@ -193,5 +193,20 @@
     "source": "/laser-hair-removal-machines/cynosure-elite-iq-pro-2024",
     "destination": "/inventory/10286",
     "permanent": true
+  },
+  {
+    "source": "/author/karolina-nowak",
+    "destination": "/authors/karolina-nowak",
+    "permanent": true
+  },
+  {
+    "source": "/sitemap_index.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true
+  },
+  {
+    "source": "/wp-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true
   }
 ]
