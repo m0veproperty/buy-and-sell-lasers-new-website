@@ -9,7 +9,7 @@ const browser=await chromium.launch({headless:true,channel:'msedge'});
 const context=await browser.newContext({viewport:{width:1440,height:1000}});
 const page=await context.newPage();
 const results=[];
-for(const path of ['/authors/karolina-nowak','/blog','/laser-hair-removal-machine-cost-uk','/laser-hair-removal-machines/aw3-schnelle-ultra-2024','/contact']) {
+for(const path of ['/authors/karolina-nowak','/blog','/laser-hair-removal-machine-cost-uk','/laser-hair-removal-machines/aw3-schnelle-ultra-2024','/contact','/shop','/laser-hair-removal-machines','/sell-your-laser','/about','/editorial-policy','/privacy-policy']) {
  await page.goto(base+path,{waitUntil:'networkidle'});
  const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
  results.push({path,violations:audit.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});

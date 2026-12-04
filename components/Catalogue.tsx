@@ -13,12 +13,12 @@ function toCard(item:Listing|HomeMachine):Card{
 }
 export function ProductCard({listing}:{listing:Listing|HomeMachine}){
   const item=toCard(listing);
-  return <article className="equipment-result-card"><a className="equipment-result-photo" href={item.href} aria-label={`View ${item.title}`}>
+  return <article className="equipment-result-card"><a className="equipment-result-photo" href={item.href.replace(/\/$/,'')} aria-label={`View ${item.title}`}>
     {item.image?<img src={item.image} alt={item.title} loading="lazy" width="520" height="390"/>:<ImageIcon size={36} aria-hidden="true"/>}
     <span>{item.condition==='Not stated'?'Condition to confirm':item.condition}</span></a>
     <div className="equipment-result-body"><small>{item.year||'Year to confirm'} · {item.categories.join(' · ')}</small>
-      <h3><a href={item.href}>{item.manufacturer==='Not stated'?'':item.manufacturer+' '}{item.title}</a></h3>
-      <div className="equipment-result-bottom"><strong>{item.price===null?'Price on enquiry':money(item.price)}</strong><a href={item.href} aria-label={`View ${item.title}`}><ArrowRight size={19}/></a></div>
+      <h3><a href={item.href.replace(/\/$/,'')}>{item.manufacturer==='Not stated'?'':item.manufacturer+' '}{item.title}</a></h3>
+      <div className="equipment-result-bottom"><strong>{item.price===null?'Price on enquiry':money(item.price)}</strong><a href={item.href.replace(/\/$/,'')} aria-label={`View ${item.title}`}><ArrowRight size={19}/></a></div>
     </div></article>;
 }
 export default function Catalogue({category='All equipment',hideIntro=false}:{category?:string;hideIntro?:boolean}){

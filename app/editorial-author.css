@@ -5,6 +5,7 @@
 .interior-site .guide-card p,.interior-site .guide-card .guide-card-meta{color:#4b617e}
 .interior-site .equipment-result-body>small,.interior-site .contact-links a,.interior-site .form-note{color:#4b617e}
 .interior-site .contact-layout aside>p{color:#4b617e}
+.interior-site .catalogue-v2-note,.interior-site .policy-page p{color:#4b617e}
 .guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.guide-card{min-width:0}.guide-card>div>img{width:100%}
 .guide-editorial-header .breadcrumbs{flex-wrap:wrap;margin-bottom:36px;font-size:13px}
 .guide-editorial-header h1{max-width:980px;font-size:clamp(34px,4.3vw,62px);line-height:1.08;margin:16px 0 20px;color:#102344;text-wrap:balance}
