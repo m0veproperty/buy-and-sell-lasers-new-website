@@ -12,7 +12,7 @@ import {canonicalPath} from '@/lib/site';
 import ProductStructuredData from '@/components/ProductStructuredData';
 export const dynamic='force-dynamic';
 async function getMachine(id:string){return (await wordpressInventory(new Marketplace(await getStore()),{includeContacts:false}))?.machines.find(r=>String(r.id)===id&&r.status==='publish'&&r.classification!=='unclassified');}
-export async function generateMetadata({params}:{params:Promise<{id:string}>}){const item=await getMachine((await params).id);return item?pageMetadata({path:listings.find(listing=>listing.path.split('/').at(-2)===item.slug)?.path??'/inventory/'+item.id,title:item.title,description:publicListingText(publicProductCopy[item.id]??item.description??'').slice(0,155),image:item.images?.[0]??'/og-image.png',imageAlt:item.title}):{robots:{index:false}};}
+export async function generateMetadata({params}:{params:Promise<{id:string}>}){const item=await getMachine((await params).id);return item?pageMetadata({path:listings.find(listing=>listing.path.split('/').at(-2)===item.slug)?.path??'/inventory/'+item.id,title:item.title,description:publicListingText(publicProductCopy[item.id]??item.description??'').trim().slice(0,155)||`Review photographs and available details for ${item.title}. Confirm the configuration, condition and service records with the marketplace team.`,image:item.images?.[0]??'/og-image.png',imageAlt:item.title,noindex:item.classification==='demo'}):{robots:{index:false}};}
 export default async function Page({params}:{params:Promise<{id:string}>}){
  const item=await getMachine((await params).id);if(!item)notFound();
  const featured=listings.find(listing=>listing.id!=='vcombo'&&listing.path.split('/').at(-2)===item.slug);

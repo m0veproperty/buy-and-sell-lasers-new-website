@@ -29,7 +29,7 @@ test('redirects are permanent, unique and do not loop or point to another config
 
 test('the live equipment feed cannot reintroduce a noindex demonstration page into the sitemap',()=>{
  const demo=listings.find(item=>item.id==='vcombo');
- const entries=indexableEquipmentEntries([{href:demo.path},{href:demo.path.replace(/\/$/,'')},{href:'/equipment/published-item',image:'/images/example.webp'},{image:'/images/missing-link.webp'}]);
+ const entries=indexableEquipmentEntries([{href:demo.path},{href:demo.path.replace(/\/$/,'')},{href:'/inventory/placeholder',featured:false},{href:'/equipment/published-item',image:'/images/example.webp',featured:true},{image:'/images/missing-link.webp'}]);
  assert.deepEqual(entries,[{path:'/equipment/published-item',images:['/images/example.webp']}]);
 });
 test('JSON-LD safely serializes content containing HTML delimiters',()=>{

@@ -17,7 +17,7 @@ The gate checks word bounds, image uniqueness by SHA-256, minimum image dimensio
 
 The canonical origin is the verified `https://www.buyandselllasers.com`. URLs omit trailing slashes except the root. Production canonicals never derive from a Vercel preview hostname or a stale environment variable. Preview deployments are noindex and disallow crawling.
 
-`/sitemap.xml` indexes five sections: pages, articles, categories, authors and equipment. Equipment uses the same publication rules as the public catalogue, excludes private drafts and deduplicates canonical URLs. Only evidence-backed last-modified dates are emitted. Article and author image URLs appear in the XML image extension. Robots.txt references the index.
+`/sitemap.xml` indexes five sections: pages, articles, categories, authors and equipment. Equipment uses the public publication rules, excludes private drafts and operator-classified Placeholder inventory, and deduplicates canonical URLs. Placeholder inventory remains accessible by its existing URL but is noindex; it must not re-enter the sitemap through the homepage feed. Only evidence-backed last-modified dates are emitted. Article and author image URLs appear in the XML image extension. Robots.txt references the index.
 
 Per-page metadata supplies canonical URLs, titles, descriptions and sharing cards. JSON-LD includes Organization, WebSite, BlogPosting, Person/ProfilePage, BreadcrumbList, the blog collection and factual Product records. Product records intentionally omit unverified offers, ratings and reviews. Rich-result eligibility is not guaranteed.
 
