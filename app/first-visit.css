@@ -1,0 +1,10 @@
+.first-visit-preloader[hidden]{display:none}
+.first-visit-preloader{position:fixed;left:24px;bottom:24px;z-index:90;display:flex;align-items:center;gap:10px;width:174px;padding:13px 18px 15px;overflow:hidden;background:#fffffff5;border:1px solid #d5e3f7;border-radius:12px;color:#17365f;box-shadow:0 6px 24px #17365f16;pointer-events:none;animation:first-visit-dismiss .8s ease-out forwards}
+.first-visit-preloader>svg{width:29px;height:29px;flex:none}
+.first-visit-preloader>span{font-family:Arial,sans-serif;font-size:12px;line-height:1.1;letter-spacing:-.3px}
+.first-visit-preloader strong{display:block;font-size:22px;font-weight:500}
+.first-visit-preloader>i{position:absolute;left:0;right:0;bottom:0;height:2px;background:#1464ef;transform-origin:left;animation:first-visit-progress .65s ease-out both}
+@keyframes first-visit-progress{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+@keyframes first-visit-dismiss{0%,65%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(max-width:600px){.first-visit-preloader{left:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){.first-visit-preloader{display:none!important;animation:none}.first-visit-preloader>i{animation:none}}

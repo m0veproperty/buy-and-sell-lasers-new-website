@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import {useEffect,useState} from 'react';
+import {memo,startTransition,useEffect,useMemo,useState} from 'react';
 import {ArrowRight,ArrowUpRight,ImageIcon,Layers3,RotateCcw,Search,ShieldCheck,SlidersHorizontal} from 'lucide-react';
 import {Listing,listings,categories,money} from '@/lib/listings';
 import type {HomeMachine} from '@/lib/home-machines';
@@ -13,7 +13,9 @@ function toCard(item:Listing|HomeMachine):Card{
   return {id:item.id,title,manufacturer,year:item.year,categories:item.category,price:item.price,image:item.image,href:item.href??'/shop/',description:item.description,condition:item.condition??'Not stated'};
 }
 export function ProductCard({listing}:{listing:Listing|HomeMachine}){
-  const item=toCard(listing);
+  return <CatalogueCard item={toCard(listing)}/>;
+}
+const CatalogueCard=memo(function CatalogueCard({item}:{item:Card}){
   return <article className="equipment-result-card"><a className="equipment-result-photo" href={item.href.replace(/\/$/,'')} aria-label={`View ${item.title} — ${item.condition==='Not stated'?'Condition to confirm':item.condition}`}>
     {item.image?<Image src={item.image} alt={item.title} width={520} height={390} sizes="(max-width: 750px) 90vw, (max-width: 1100px) 40vw, 420px"/>:<ImageIcon size={36} aria-hidden="true"/>}
     <span>{item.condition==='Not stated'?'Condition to confirm':item.condition}</span></a>
@@ -21,22 +23,25 @@ export function ProductCard({listing}:{listing:Listing|HomeMachine}){
       <h3><a href={item.href.replace(/\/$/,'')}>{item.manufacturer==='Not stated'?'':item.manufacturer+' '}{item.title}</a></h3>
       <div className="equipment-result-bottom"><strong>{item.price===null?'Price on enquiry':money(item.price)}</strong><a href={item.href.replace(/\/$/,'')} aria-label={`View ${item.title}`}><ArrowRight size={19}/></a></div>
     </div></article>;
-}
+});
 export default function Catalogue({category='All equipment',hideIntro=false}:{category?:string;hideIntro?:boolean}){
   const [query,setQuery]=useState(''),[price,setPrice]=useState(''),[condition,setCondition]=useState(''),[manufacturer,setManufacturer]=useState(''),[sort,setSort]=useState('featured');
   const [live,setLive]=useState<HomeMachine[]|null>(null),[liveError,setLiveError]=useState(false);
+  const [batch,setBatch]=useState({key:'',count:12});
   useEffect(()=>{const controller=new AbortController();fetch('/api/marketplace/home-machines',{cache:'no-store',signal:controller.signal}).then(async response=>{
     if(!response.ok)throw new Error('Inventory unavailable');const machines=(await response.json() as {machines:HomeMachine[]}).machines;
-    if(!machines.length)throw new Error('Inventory unavailable');setLive(machines.filter(item=>!!item.href));
+    if(!Array.isArray(machines))throw new Error('Inventory unavailable');startTransition(()=>setLive(machines.filter(item=>!!item.href)));
   }).catch(()=>{if(!controller.signal.aborted)setLiveError(true);});return ()=>controller.abort();},[]);
-  const inventory:Card[]=(live??listings.filter(item=>item.id!=='vcombo')).map(toCard);
-  const pool=inventory.filter(item=>category==='All equipment'||item.categories.includes(category));
-  const manufacturers=[...new Set(pool.map(item=>item.manufacturer).filter(name=>name!=='Not stated'))].sort();
-  const conditions=[...new Set(pool.map(item=>item.condition))].sort();
+  const inventory=useMemo(()=>(live??listings.filter(item=>item.id!=='vcombo')).map(toCard),[live]);
+  const pool=useMemo(()=>inventory.filter(item=>category==='All equipment'||item.categories.includes(category)),[inventory,category]);
+  const manufacturers=useMemo(()=>[...new Set(pool.map(item=>item.manufacturer).filter(name=>name!=='Not stated'))].sort(),[pool]);
+  const conditions=useMemo(()=>[...new Set(pool.map(item=>item.condition))].sort(),[pool]);
   const matches=pool.filter(item=>(item.title+' '+item.manufacturer+' '+item.year).toLowerCase().includes(query.trim().toLowerCase())&&
     (!price||(item.price!==null&&item.price<=Number(price)))&&(!condition||item.condition===condition)&&(!manufacturer||item.manufacturer===manufacturer))
     .sort((a,b)=>sort==='low'?(a.price??Infinity)-(b.price??Infinity):sort==='high'?(b.price??-1)-(a.price??-1):sort==='new'?Number(b.year)-Number(a.year):0);
-  function reset(){setQuery('');setPrice('');setCondition('');setManufacturer('');setSort('featured');}
+  const filterKey=JSON.stringify([category,query,price,condition,manufacturer,sort]);
+  const visibleCount=batch.key===filterKey?batch.count:12;
+  function reset(){setQuery('');setPrice('');setCondition('');setManufacturer('');setSort('featured');setBatch({key:'',count:12});}
   return <div className="catalogue-v2">
     {!hideIntro&&<section className="catalogue-hero"><div className="page-width"><nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Equipment</span></nav><p className="eyebrow">ALL EQUIPMENT</p><h1>Compare used lasers<br/><em>for your clinic.</em></h1><p>Browse pre-owned laser and aesthetic equipment. Compare the details, then speak directly with the seller.</p><a className="action" href="#category-equipment">Browse equipment <ArrowRight size={17}/></a></div></section>}
     <div className="catalogue-benefits page-width" aria-label="How to compare"><div><ShieldCheck/><span><strong>Seller details</strong><small>Ask questions directly</small></span></div><div><Layers3/><span><strong>Compare the model</strong><small>Photos, condition and history</small></span></div><div><SlidersHorizontal/><span><strong>Find your fit</strong><small>Filter by category and price</small></span></div></div>
@@ -47,7 +52,7 @@ export default function Catalogue({category='All equipment',hideIntro=false}:{ca
       <button className="catalogue-reset" onClick={reset}><RotateCcw size={15}/> Reset filters</button>
     </aside><div className="catalogue-v2-main"><div className="catalogue-v2-toolbar"><p role="status"><strong>{matches.length}</strong> {matches.length===1?'machine':'machines'} found{!live&&!liveError?' · loading current listings':''}</p><label>Sort by <select aria-label="Sort by" value={sort} onChange={event=>setSort(event.target.value)}><option value="featured">Featured first</option><option value="new">Newest model year</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div>
       <label className="catalogue-v2-search"><Search size={18}/><span className="sr-only">Search equipment</span><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search brand, model or year"/></label>
-      {matches.length?<div className="catalogue-v2-grid">{matches.map(item=><ProductCard key={item.id} listing={{id:item.id,title:item.title,manufacturer:item.manufacturer,year:item.year,category:item.categories,price:item.price,image:item.image,href:item.href,description:item.description,condition:item.condition,featured:true}}/>)}</div>:<div className="catalogue-empty"><Search size={32}/><h2>No machines match these filters.</h2><p>Try another category, manufacturer or price.</p><button className="action" onClick={reset}>Reset filters</button></div>}
+      {matches.length?<><div className="catalogue-v2-grid" id="catalogue-results">{matches.slice(0,visibleCount).map(item=><CatalogueCard key={item.id} item={item}/>)}</div>{matches.length>visibleCount&&<div className="catalogue-more"><p>Showing {visibleCount} of {matches.length} machines</p><button className="action" aria-controls="catalogue-results" onClick={()=>setBatch({key:filterKey,count:visibleCount+12})}>Show more machines <ArrowRight size={17}/></button></div>}</>:<div className="catalogue-empty"><Search size={32}/><h2>No machines match these filters.</h2><p>Try another category, manufacturer or price.</p><button className="action" onClick={reset}>Reset filters</button></div>}
       {liveError&&<p className="catalogue-v2-note">Current marketplace listings could not be loaded. This is the last available site selection.</p>}
       <section className="catalogue-guide-promo"><div><p className="eyebrow">BUYING GUIDE</p><h2>Know what to ask<br/>before you buy.</h2><p>Check the machine, records and exact configuration.</p><a href="/how-to-buy-a-pre-owned-cosmetic-laser-safely">Read the guide <ArrowUpRight size={16}/></a></div></section>
     </div></div>

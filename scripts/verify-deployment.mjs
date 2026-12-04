@@ -30,13 +30,21 @@ const home=await get('/');await home.body?.cancel();
 const missing=await get('/this-page-does-not-exist-seo-check');await missing.body?.cancel();
 const robots=await get('/robots.txt');const robotsText=await robots.text();
 const api=await get('/api/marketplace/home-machines');await api.body?.cancel();
+// Empty input must fail validation without creating a contact; a foreign Origin must fail earlier.
+const formOrigin=[];
+for(const origin of [new URL(base).origin,'https://origin-check.invalid']){
+ const r=await fetch(new URL('/api/marketplace/contact',base),{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:'{}'});
+ formOrigin.push({origin,status:r.status});await r.body?.cancel();
+}
 const report={base,checkedAt:new Date().toISOString(),indexStatus:index.status,sections:sectionsResult,pages,redirects:redirectResults,notFoundStatus:missing.status,robots:robotsText,headers:{nosniff:home.headers.get('x-content-type-options'),csp:home.headers.get('content-security-policy'),frameOptions:home.headers.get('x-frame-options'),poweredBy:home.headers.get('x-powered-by'),hsts:home.headers.get('strict-transport-security'),apiCacheControl:api.headers.get('cache-control')}};
 report.issues=[
+ ...(formOrigin[0].status!==400||formOrigin[1].status!==403?[{type:'form origin or validation',formOrigin}]:[]),
  ...pages.filter(p=>p.status!==200||!p.canonical||new URL(p.canonical).href!==new URL(p.url).href||p.h1!==1||/noindex/.test(p.robots??'')).map(p=>({type:'page',...p})),
  ...redirectResults.filter(r=>![301,308].includes(r.status)||r.destinationStatus!==200||new URL(r.location||'/',base).pathname!==r.destination).map(r=>({type:'redirect',...r})),
  ...(new Set(entries.map(e=>e.url)).size!==entries.length?[{type:'duplicate sitemap URL'}]:[]),
  ...(missing.status!==404?[{type:'invalid 404'}]:[]),
 ];
+report.formOrigin=formOrigin;
 writeFileSync(output+'/deployment-check.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify({base,indexStatus:report.indexStatus,sections:sectionsResult,pages:pages.length,redirects:redirectResults.length,notFoundStatus:missing.status,headers:report.headers,issues:report.issues},null,2));
 if(report.issues.length)process.exitCode=1;

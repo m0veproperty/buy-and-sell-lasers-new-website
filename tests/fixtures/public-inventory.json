@@ -1,0 +1,575 @@
+{
+  "machines": [
+    {
+      "id": "wp-10179",
+      "title": "AW3 Schnelle Ultra",
+      "category": [
+        "Hair removal"
+      ],
+      "year": "2024",
+      "price": 9500,
+      "image": "/images/legacy/10179/0.webp",
+      "href": "/laser-hair-removal-machines/aw3-schnelle-ultra-2024/",
+      "description": "A 2024 hair-removal machine with a handpiece, stand and accessories. The seller reports under 300k shots and service history; a screen-edge chip is disclosed.",
+      "featured": true,
+      "spotlight": "aw3",
+      "manufacturer": "AW3",
+      "condition": "Used"
+    },
+    {
+      "id": "wp-10203",
+      "title": "Quirumed Q-Switched Nd:YAG",
+      "category": [
+        "Tattoo removal"
+      ],
+      "year": "2020",
+      "price": 1200,
+      "image": "/images/legacy/10203/0.webp",
+      "href": "/laser-tattoo-removal-machines/quirumed-q-switched-ndyag-2020/",
+      "description": "A compact 2020 Q-switched Nd:YAG machine listed in tattoo-removal equipment. Ask the seller to confirm its configuration, handpieces and current condition.",
+      "featured": true,
+      "spotlight": "quirumed",
+      "manufacturer": "Quirumed",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-10152",
+      "title": "Cosmedico Skinpulse 900 IPL & RF",
+      "category": [
+        "IPL"
+      ],
+      "year": "2017",
+      "price": 2800,
+      "image": "/images/legacy/10152/0.webp",
+      "href": "/ipl-machines/cosmedico-skinpulse-900-ipl-and-rf-cosmedico-2017/",
+      "description": "A 2017 Skinpulse 900 combining IPL and RF in the model listing. Request details of the included handpieces, configuration and maintenance history.",
+      "featured": true,
+      "spotlight": "cosmedico",
+      "manufacturer": "Cosmedico",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-10175",
+      "title": "Cynosure Revlite",
+      "category": [
+        "Tattoo removal"
+      ],
+      "year": "2009",
+      "price": 30000,
+      "image": "/images/legacy/10175/0.webp",
+      "href": "/laser-tattoo-removal-machines/cynosure-revlite-palomar-alma-revlite-2009/",
+      "description": "A 2009 Cynosure Revlite listed for tattoo-removal equipment buyers. Confirm its current usage, service history and exact accessory package with the seller.",
+      "featured": true,
+      "spotlight": "cynosure",
+      "manufacturer": "Cynosure",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-10197",
+      "title": "Ellipse Light SPT",
+      "category": [
+        "IPL"
+      ],
+      "year": "2008",
+      "price": 1350,
+      "image": "/images/legacy/10197/0.webp",
+      "href": "/ipl-machines/ellipse-light-spt-2008/",
+      "description": "A 2008 Light SPT system from Ellipse, listed in the IPL category. Review the seller photographs and confirm included applicators and service records.",
+      "featured": true,
+      "spotlight": "ellipse",
+      "manufacturer": "Ellipse",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-6071",
+      "title": "Lynton Excelight (2025)",
+      "category": [
+        "IPL"
+      ],
+      "year": "2025",
+      "price": null,
+      "image": "/images/legacy/6071/0.webp",
+      "href": "/inventory/6071",
+      "featured": false,
+      "manufacturer": "Lynton",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-6085",
+      "title": "Lynton Excelight (2025)",
+      "category": [
+        "IPL"
+      ],
+      "year": "2025",
+      "price": null,
+      "image": "/images/legacy/6085/0.webp",
+      "href": "/inventory/6085",
+      "featured": false,
+      "manufacturer": "Lynton",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-6111",
+      "title": "Titan 3 Laser",
+      "category": [
+        "All-in-one"
+      ],
+      "year": "2025",
+      "price": null,
+      "image": "/images/legacy/6111/0.webp",
+      "href": "/inventory/6111",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5390",
+      "title": "Lumenis LightSheer EP",
+      "category": [
+        "Hair removal"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5390/0.webp",
+      "href": "/inventory/5390",
+      "featured": false,
+      "manufacturer": "Lumenis",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5400",
+      "title": "808 3Wave Diode Laser",
+      "category": [
+        "Hair removal"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5400/0.webp",
+      "href": "/inventory/5400",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5438",
+      "title": "2-in-1 E-light OPT SHR IPL and Nd YAG Laser Machine",
+      "category": [
+        "IPL",
+        "Hair removal",
+        "Tattoo removal",
+        "All-in-one"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5438/0.webp",
+      "href": "/inventory/5438",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5452",
+      "title": "808 755 1064nm Diode Laser Hair Removal Machine",
+      "category": [
+        "Hair removal"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5452/0.webp",
+      "href": "/inventory/5452",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5472",
+      "title": "3-In-1 OPT SHR IPL Skin Therapy Hair Removal ND YAG Laser Tattoo Removal Machine",
+      "category": [
+        "IPL",
+        "Hair removal",
+        "Tattoo removal",
+        "All-in-one"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5472/0.webp",
+      "href": "/inventory/5472",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5491",
+      "title": "3-In-1 Laser Tattoo Removal Skin Tightening IPL Painless Hair Removal Machine",
+      "category": [
+        "IPL",
+        "Hair removal",
+        "Tattoo removal",
+        "All-in-one"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5491/0.webp",
+      "href": "/inventory/5491",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5510",
+      "title": "IPL / RF / Elight / ND Yag Laser Tattoo Hair Removal Skin Rejuvenation Machine",
+      "category": [
+        "IPL",
+        "Hair removal",
+        "Tattoo removal",
+        "Skin treatment",
+        "All-in-one"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5510/0.webp",
+      "href": "/inventory/5510",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5523",
+      "title": "Palomar Starlux 300 Laser IPL",
+      "category": [
+        "IPL"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5523/0.webp",
+      "href": "/inventory/5523",
+      "featured": false,
+      "manufacturer": "Palomar",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5788",
+      "title": "Cryoskin 3.0 Body Slimming Cryotherapy Machine (2024)",
+      "category": [
+        "Skin treatment",
+        "Slimming"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5788/0.webp",
+      "href": "/inventory/5788",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5790",
+      "title": "Syneron VelaShape (V-Smooth/V-Contour Handpieces)",
+      "category": [
+        "Slimming"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5790/0.webp",
+      "href": "/inventory/5790",
+      "featured": false,
+      "manufacturer": "Syneron",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5818",
+      "title": "Accent Pro",
+      "category": [
+        "Skin treatment"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5818/0.webp",
+      "href": "/inventory/5818",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5822",
+      "title": "BTL Exilis Elite",
+      "category": [
+        "Skin treatment",
+        "Slimming"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5822/0.webp",
+      "href": "/inventory/5822",
+      "featured": false,
+      "manufacturer": "BTL",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5827",
+      "title": "Excel HR",
+      "category": [
+        "Hair removal"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5827/0.webp",
+      "href": "/inventory/5827",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5831",
+      "title": "Zeltiq CoolSculpting",
+      "category": [
+        "Slimming"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5831/0.webp",
+      "href": "/inventory/5831",
+      "featured": false,
+      "manufacturer": "Zeltiq",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5838",
+      "title": "Apogee Elite ELMD (with Zimmer Chiller)",
+      "category": [
+        "Hair removal"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5838/0.webp",
+      "href": "/inventory/5838",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5842",
+      "title": "Alma Soprano Ice Platinum Trio",
+      "category": [
+        "Hair removal"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5842/0.webp",
+      "href": "/inventory/5842",
+      "featured": false,
+      "manufacturer": "Alma",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5849",
+      "title": "Vivace",
+      "category": [
+        "Skin treatment"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5849/0.webp",
+      "href": "/inventory/5849",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5912",
+      "title": "Nu TriLaze (Used, Good Condition)",
+      "category": [
+        "Hair removal"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5912/0.webp",
+      "href": "/inventory/5912",
+      "featured": false,
+      "manufacturer": "Nu",
+      "condition": "Used"
+    },
+    {
+      "id": "wp-5916",
+      "title": "Nu eRays Hair Removal Laser Machine Mk1",
+      "category": [
+        "Hair removal"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5916/0.webp",
+      "href": "/inventory/5916",
+      "featured": false,
+      "manufacturer": "Nu",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5925",
+      "title": "LYNTON IPL EXCELIGHT",
+      "category": [
+        "IPL"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5925/0.webp",
+      "href": "/inventory/5925",
+      "featured": false,
+      "manufacturer": "Lynton",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5990",
+      "title": "Apollo Med EMS & RF Body Slimming Machine – Portable Model",
+      "category": [
+        "Skin treatment",
+        "Slimming"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5990/0.webp",
+      "href": "/inventory/5990",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5996",
+      "title": "CryoTone Body Contouring Cryotherapy Machine",
+      "category": [
+        "Slimming"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/5996/0.webp",
+      "href": "/inventory/5996",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-6766",
+      "title": "All White Laser V Combo Plus",
+      "category": [
+        "All-in-one"
+      ],
+      "year": "2024",
+      "price": null,
+      "image": "/images/legacy/6766/0.webp",
+      "href": "/all-in-one-machines/all-white-lasee-v-combo-plus-2024/",
+      "featured": false,
+      "manufacturer": "All White Laser",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-10286",
+      "title": "Cynosure Elite Iq Pro (2024)",
+      "category": [
+        "Hair removal"
+      ],
+      "year": "2024",
+      "price": 50000,
+      "image": "/images/legacy/10286/0.webp",
+      "href": "/inventory/10286",
+      "featured": true,
+      "manufacturer": "Cynosure",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-6055",
+      "title": "All White Laser AW3 – Bullet S Line (2023)",
+      "category": [
+        "Other equipment"
+      ],
+      "year": "2023",
+      "price": null,
+      "image": "/images/legacy/6055/0.webp",
+      "href": "/inventory/6055",
+      "featured": false,
+      "manufacturer": "All White Laser",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-10180",
+      "title": "N-Lase Desktop Pro (2023)",
+      "category": [
+        "Other equipment"
+      ],
+      "year": "2023",
+      "price": 10000,
+      "href": "/inventory/10180",
+      "featured": true,
+      "manufacturer": "N-Lase",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-6642",
+      "title": "ZTE Laser Xtreme 200 (2020)",
+      "category": [
+        "Other equipment"
+      ],
+      "year": "2020",
+      "price": null,
+      "image": "/images/legacy/6642/0.webp",
+      "href": "/inventory/6642",
+      "featured": false,
+      "manufacturer": "Not stated",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-5976",
+      "title": "ACE Diode Triple Wavelength Laser Hair Removal Machine - 2019",
+      "category": [
+        "Hair removal"
+      ],
+      "year": "2019",
+      "price": null,
+      "image": "/images/legacy/5976/0.webp",
+      "href": "/inventory/5976",
+      "featured": false,
+      "manufacturer": "ACE",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-6765",
+      "title": "Quanta Thunder MT (2018)",
+      "category": [
+        "Other equipment"
+      ],
+      "year": "2018",
+      "price": null,
+      "image": "/images/legacy/6765/0.webp",
+      "href": "/inventory/6765",
+      "featured": false,
+      "manufacturer": "Quanta",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-6004",
+      "title": "Cynosure Revlite Si Q-Switch Laser - 2016 Model",
+      "category": [
+        "Tattoo removal"
+      ],
+      "year": "2016",
+      "price": null,
+      "image": "/images/legacy/6004/0.webp",
+      "href": "/inventory/6004",
+      "featured": false,
+      "manufacturer": "Cynosure",
+      "condition": "Not stated"
+    },
+    {
+      "id": "wp-6015",
+      "title": "Quanta Q-Plus T Q-Switched Laser - 2011 Refurbished Model",
+      "category": [
+        "Tattoo removal"
+      ],
+      "year": "2011",
+      "price": null,
+      "image": "/images/legacy/6015/0.webp",
+      "href": "/inventory/6015",
+      "featured": false,
+      "manufacturer": "Quanta",
+      "condition": "Refurbished"
+    }
+  ]
+}

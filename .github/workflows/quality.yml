@@ -15,3 +15,22 @@ jobs:
       - run: npm run check
       - run: npm run test:backend
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Check public journeys and browser safeguards
+        env:
+          AUDIT_BASE: http://127.0.0.1:3100
+          AUDIT_INVENTORY_FILE: tests/fixtures/public-inventory.json
+          AUDIT_OUTPUT: work/browser-audit
+        run: |
+          npm run start -- --port 3100 > /tmp/website.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --silent --fail "$AUDIT_BASE" > /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/functional-audit.mjs
+          node scripts/browser-safeguards.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-checks
+          path: work/browser-audit/

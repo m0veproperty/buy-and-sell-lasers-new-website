@@ -7,5 +7,6 @@ export const listings:Listing[]=[
  {id:'cosmedico',description:"A 2017 Skinpulse 900 combining IPL and RF in the model listing. Request details of the included handpieces, configuration and maintenance history.",name:'Skinpulse 900 IPL & RF',brand:'Cosmedico',year:'2017',category:'IPL',price:2800,image:'cosmedico',path:'/ipl-machines/cosmedico-skinpulse-900-ipl-and-rf-cosmedico-2017/'},
  {id:'vcombo',description:"A 2024 V Combo Plus listed in all-in-one equipment. Explore the seller's photographs, then confirm the available functions and included accessories.",name:'V Combo Plus',brand:'All White Laser',year:'2024',category:'All-in-one',price:17500,image:'vcombo',path:'/all-in-one-machines/all-white-lasee-v-combo-plus-2024/'}
 ];
-export const money=(n:number)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n);
+const currencyFormatter=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
+export const money=(n:number)=>currencyFormatter.format(n);
 export const categories=[{name:'Hair removal',path:'/laser-hair-removal-machines/'},{name:'Tattoo removal',path:'/laser-tattoo-removal-machines/'},{name:'IPL',path:'/ipl-machines/'},{name:'All-in-one',path:'/all-in-one-machines/'},{name:'Skin treatment',path:'/skin-treatment-machine/'},{name:'Slimming',path:'/slimming-machines/'},{name:'Other equipment',path:'/other-equipment/'}];

@@ -1,10 +1,20 @@
 import legacyRedirects from './lib/legacy-redirects.json';
 import type { NextConfig } from 'next';
+const development=process.env.NODE_ENV==='development';
+const contentSecurityPolicy=[
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${development?" 'unsafe-eval'":''} https://www.paypal.com https://www.paypalobjects.com`,
+  "script-src-attr 'none'", "style-src 'self' 'unsafe-inline'", "font-src 'self'",
+  "img-src 'self' data: blob:", "media-src 'self' blob:",
+  `connect-src 'self' https://*.paypal.com https://*.paypalobjects.com${development?' ws: wss:':''}`,
+  "frame-src https://*.paypal.com", "worker-src 'self' blob:",
+  "object-src 'none'", "base-uri 'self'", "frame-ancestors 'none'",
+  "form-action 'self' https://www.paypal.com https://www.sandbox.paypal.com"
+].join('; ');
 const config: NextConfig = { poweredByHeader:false, images: { formats:['image/avif','image/webp'], qualities:[75,82], minimumCacheTTL:3600 }, devIndicators: false, experimental: { useTypeScriptCli: false, workerThreads: true, webpackBuildWorker: false, cpus: 2 },
   async redirects(){return legacyRedirects;},
   async headers(){return [{source:'/:path*',headers:[
-    {key:'Content-Security-Policy',value:"object-src 'none'; base-uri 'self'; frame-ancestors 'none'"},
-    {key:'Content-Security-Policy-Report-Only',value:"default-src 'self'; script-src 'self' 'unsafe-inline' https://www.paypal.com https://www.paypalobjects.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.paypal.com https://*.paypalobjects.com; frame-src https://*.paypal.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"},
+    {key:'Content-Security-Policy',value:contentSecurityPolicy},
     {key:'X-Content-Type-Options',value:'nosniff'},
     {key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},
     {key:'X-Frame-Options',value:'DENY'},

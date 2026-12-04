@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import {absoluteUrl,assetUrl,siteUrl,siteName,contactEmail} from '@/lib/site';
 import StructuredData from '@/components/StructuredData';
+import FirstVisitPreloader from '@/components/FirstVisitPreloader';
 import './globals.css';
 import './journey.css';
 import './refinements.css';
@@ -19,6 +20,7 @@ import './category-refresh.css';
 import './polish.css';
 import './marketplace-design.css';
 import './editorial-author.css';
+import './first-visit.css';
 export const metadata: Metadata = {
  metadataBase: new URL(siteUrl),
  title: 'Buy & Sell Lasers | Your next laser. A clearer choice.',
@@ -33,5 +35,5 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
  return <html lang="en-GB"><body><StructuredData data={{'@context':'https://schema.org','@graph':[
   {'@type':'Organization','@id':absoluteUrl('/')+'#organization',name:siteName,url:siteUrl,logo:{'@type':'ImageObject',url:assetUrl('/apple-touch-icon.png')},email:contactEmail},
   {'@type':'WebSite','@id':absoluteUrl('/')+'#website',url:siteUrl,name:siteName,inLanguage:'en-GB',publisher:{'@id':absoluteUrl('/')+'#organization'}},
- ]}}/>{children}</body></html>;
+ ]}}/>{children}<FirstVisitPreloader/></body></html>;
 }

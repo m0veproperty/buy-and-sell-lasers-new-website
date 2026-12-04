@@ -28,6 +28,7 @@ export async function sendManagedEnquiry(service:Marketplace,id:string){
   if(!response.ok)throw new ApiError(503,'Enquiry email remains queued.');
   const result=await response.json() as {id?:string};if(!result.id)throw new ApiError(503,'Enquiry email remains queued.');
   await service.db.run('UPDATE managed_enquiries SET sent_at=?,provider_id=? WHERE id=? AND sent_at IS NULL',Date.now(),result.id,id);
+  console.info('Machine enquiry notification accepted.',{enquiryId:id});
 }
 export async function submitManagedEnquiry(service:Marketplace,listingId:string,input:Record<string,unknown>){
   const item=await enquiryListing(service,listingId);

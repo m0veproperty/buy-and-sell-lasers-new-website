@@ -1,15 +1,16 @@
-import {chromium} from 'playwright';
+import {chromium,firefox,webkit} from 'playwright';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
 const base=process.env.AUDIT_BASE||'https://www.buyandselllasers.com';
 const output=process.env.AUDIT_OUTPUT||'../audit/followup';
 mkdirSync(output,{recursive:true});
-const browser=await chromium.launch({headless:true,channel:'msedge'});
+const engine=process.env.AUDIT_BROWSER||'chromium';
+const browser=await ({chromium,firefox,webkit}[engine]).launch({headless:true,...(engine==='chromium'&&process.platform==='win32'?{channel:'msedge'}:{})});
 const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
 const page=await context.newPage();
 page.setDefaultTimeout(10000);
-const fixture=process.env.AUDIT_INVENTORY_URL?await(await fetch(process.env.AUDIT_INVENTORY_URL)).json():null;
+const fixture=process.env.AUDIT_INVENTORY_FILE?JSON.parse(readFileSync(process.env.AUDIT_INVENTORY_FILE,'utf8')):process.env.AUDIT_INVENTORY_URL?await(await fetch(process.env.AUDIT_INVENTORY_URL)).json():null;
 const checks=[],errors=[],mutations=[];
 page.on('pageerror',error=>errors.push(error.message));
 // This audit must not send messages, create accounts or charge a card.
@@ -21,10 +22,11 @@ await context.route('**/api/marketplace/**',async route=>{
 async function check(name,fn){try{await fn();checks.push({name,passed:true});console.log('PASS '+name);}catch(error){checks.push({name,passed:false,error:error.message});console.log('FAIL '+name+': '+error.message.split('\n')[0]);}}
 try{
  await page.goto(base,{waitUntil:'networkidle'});
- await check('Homepage inventory loads',async()=>assert.ok(await page.locator('.equipment-tile').count()>0));
+ await check('Homepage inventory loads',async()=>{await page.locator('.equipment-tile').first().waitFor();assert.ok(await page.locator('.equipment-tile').count()>0);});
  await check('Equipment menu opens and closes with Escape',async()=>{
   const trigger=page.getByRole('button',{name:'Buy equipment',exact:true});await trigger.click();
   assert.equal(await trigger.getAttribute('aria-expanded'),'true');
+  await page.locator('.equipment-panel a').first().waitFor({state:'visible'});
   assert.ok(await page.locator('.equipment-panel a:visible').count()>=7);
   await page.keyboard.press('Escape');assert.equal(await trigger.getAttribute('aria-expanded'),'false');
  });
@@ -44,6 +46,14 @@ try{
   const count=await page.locator('.equipment-result-card').count();assert.ok(count>0);
   await page.getByRole('textbox',{name:'Search equipment'}).fill('no-match-audit');assert.equal(await page.locator('.equipment-result-card').count(),0);
   await page.getByRole('button',{name:'Reset filters',exact:true}).first().click();assert.equal(await page.locator('.equipment-result-card').count(),count);
+ });
+ await check('Catalogue progressively reveals all results and resets its batch',async()=>{
+  const total=Number(await page.locator('.catalogue-v2-toolbar [role=status] strong').innerText());
+  assert.equal(await page.locator('.equipment-result-card').count(),Math.min(12,total));
+  while(await page.getByRole('button',{name:'Show more machines'}).count())await page.getByRole('button',{name:'Show more machines'}).click();
+  assert.equal(await page.locator('.equipment-result-card').count(),total);
+  await page.getByRole('button',{name:'Reset filters',exact:true}).first().click();
+  assert.equal(await page.locator('.equipment-result-card').count(),Math.min(12,total));
  });
  await check('Manufacturer and price filters work',async()=>{
   await page.getByLabel('Manufacturer',{exact:true}).selectOption('Lynton');
@@ -81,6 +91,7 @@ try{
   assert.equal(await page.locator('a[href="mailto:contact@buyandselllasers.com"]').count(),1);
  });
  await page.goto(base+'/sell-your-laser',{waitUntil:'networkidle'});await page.getByRole('link',{name:'Choose basic',exact:true}).click();
+ await page.waitForURL('**/sell-my-laser/basic');await page.waitForLoadState('networkidle');
  await check('Seller draft required fields and three-step review',async()=>{
   assert.equal(await page.locator('.draft-form form').evaluate(f=>f.checkValidity()),false);
   for(const [label,value]of Object.entries({'Manufacturer':'Audit test','Model':'Not for publication','Year':'2024','Asking price (£)':'1000','Town / country':'Test location'}))await page.getByLabel(label,{exact:true}).fill(value);
@@ -88,13 +99,14 @@ try{
   await page.getByRole('button',{name:'Review draft'}).click();assert.match(await page.locator('.draft-checkpoint').innerText(),/has not been submitted/);
  });
  await check('Seller draft download contains entered details',async()=>{
-  const downloading=page.waitForEvent('download');await page.getByRole('button',{name:'Download draft',exact:true}).click();const download=await downloading;await download.saveAs(output+'/test-draft.txt');
+  const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download draft',exact:true}).click()]);await download.saveAs(output+'/test-draft.txt');
   const content=readFileSync(output+'/test-draft.txt','utf8');assert.match(content,/NOT SUBMITTED/);assert.match(content,/Audit test/);
  });
  await check('Draft transfers to account without submission',async()=>{
   await page.getByRole('button',{name:'View seller account'}).click();await page.waitForURL('**/account');
   assert.match(await page.evaluate(()=>sessionStorage.getItem('laser-listing-draft')),/Not for publication/);
   assert.match(await page.locator('body').innerText(),/sign in|log in|account/i);
+  await page.locator('input[type=email]').waitFor({state:'visible'});
  });
  for(const width of [320,390,768])await check(`Homepage reflows at ${width}px`,async()=>{
   await page.setViewportSize({width,height:900});await page.goto(base,{waitUntil:'networkidle'});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
@@ -107,7 +119,7 @@ try{
   await page.emulateMedia({reducedMotion:'reduce'});await page.reload({waitUntil:'networkidle'});assert.ok(await page.locator('.reduced-experience').count());
  });
 }finally{
- const result={base,checkedAt:new Date().toISOString(),checks,errors,attemptedServerMutations:mutations};
+ const result={base,engine,checkedAt:new Date().toISOString(),checks,errors,attemptedServerMutations:mutations};
  writeFileSync(output+'/functional-audit.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));await browser.close();
  if(checks.some(c=>!c.passed)||errors.length||mutations.length)process.exitCode=1;
 }

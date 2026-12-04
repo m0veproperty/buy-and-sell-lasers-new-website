@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import {useMobileMenuFocus} from './useMobileMenuFocus';
 import EquipmentMenu from './EquipmentMenu';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowUpRight,ChevronDown,Menu,X,Check} from 'lucide-react';
@@ -16,10 +17,11 @@ function Action({children,href,className=''}:{children:React.ReactNode;href:stri
 function Eyebrow({children,dark=false}:{children:React.ReactNode;dark?:boolean}){return <p className={`eyebrow ${dark?'on-dark':''}`}><span/>{children}</p>}
 export default function Home({variant='centered'}:{variant?:'centered'|'split'}){
  const [menu,setMenu]=useState(false),[selected,setSelected]=useState<Listing>(listings[0]),[chapter,setChapter]=useState(0);
+ const menuTrigger=useMobileMenuFocus(menu,setMenu);
  const inspection=useRef<HTMLElement>(null);
  useEffect(()=>{const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target);}}),{threshold:.08});document.querySelectorAll('[data-reveal]').forEach(e=>observer.observe(e));return()=>observer.disconnect();},[]);
  const chooseChapter=(n:number)=>setChapter(n);
- return <><div id="top"/><a className="skip-link" href="#main">Skip to content</a><header className="site-header" onKeyDown={event=>{if(event.key==='Escape'){setMenu(false);event.currentTarget.querySelector<HTMLButtonElement>('.menu-toggle')?.focus();}}}><div className="header-inner"><Brand/><nav id="main-navigation" className={menu?'nav open':'nav'} aria-label="Main navigation"><EquipmentMenu/><a className="mobile-contact" href={'/sell-your-laser'}>Sell your machine</a><a href={'/blog'}>Buying guides</a><a href={'/about'}>About</a><a className="mobile-contact" href={'/contact'}>Contact</a></nav><a className="header-contact" href={'/sell-your-laser'}>Sell your machine <ArrowUpRight size={17}/></a><button className="menu-toggle" aria-label={menu?'Close menu':'Open menu'} aria-controls="main-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
+ return <><div id="top"/><a className="skip-link" href="#main">Skip to content</a><header className="site-header" onKeyDown={event=>{if(event.key==='Escape'){setMenu(false);event.currentTarget.querySelector<HTMLButtonElement>('.menu-toggle')?.focus();}}}><div className="header-inner"><Brand/><nav id="main-navigation" className={menu?'nav open':'nav'} aria-label="Main navigation"><EquipmentMenu/><a className="mobile-contact" href={'/sell-your-laser'}>Sell your machine</a><a href={'/blog'}>Buying guides</a><a href={'/about'}>About</a><a className="mobile-contact" href={'/contact'}>Contact</a></nav><a className="header-contact" href={'/sell-your-laser'}>Sell your machine <ArrowUpRight size={17}/></a><button ref={menuTrigger} className="menu-toggle" aria-label={menu?'Close menu':'Open menu'} aria-controls="main-navigation" aria-expanded={menu} onClick={event=>{event.currentTarget.focus();setMenu(!menu);}}>{menu?<X/>:<Menu/>}</button></div></header>
  <main id="main" className="homepage-refresh"><LaserExperience variant={variant}/>
  <EquipmentBrowser selected={selected} onSelect={setSelected}/>
  <Inspection sectionRef={inspection} selected={selected} chapter={chapter} chooseChapter={chooseChapter}/>
