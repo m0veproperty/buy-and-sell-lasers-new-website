@@ -30,8 +30,8 @@ export async function generateMetadata({params}:{params:Promise<{slug:string[]}>
     return pageMetadata({path,title,description:info.meta});
   }
   if(guide){
-    const title=`${guide.title} | Buy & Sell Lasers`;
-    const meta=pageMetadata({path,title,description:guide.subtitle,image:`/images/${guide.image}.webp`,imageAlt:guide.imageAlt});
+    const title=`${guide.seoTitle} | Buy & Sell Lasers`;
+    const meta=pageMetadata({path,title,description:guide.description,image:`/images/${guide.image}.webp`,imageAlt:guide.imageAlt});
     return {...meta,authors:[{name:karolina.name,url:absoluteUrl(karolina.path)}],keywords:[guide.keyword],openGraph:{...meta.openGraph,type:'article',publishedTime:guide.publishedAt,modifiedTime:guide.modifiedAt,authors:[absoluteUrl(karolina.path)]}};
   }
   const page=publicPages.find(item=>absoluteUrl(item.path)===url);
