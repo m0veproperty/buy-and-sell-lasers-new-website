@@ -52,6 +52,9 @@ try{
   assert.equal(await page.locator('.equipment-result-card').count(),Math.min(12,total));
   while(await page.getByRole('button',{name:'Show more machines'}).count())await page.getByRole('button',{name:'Show more machines'}).click();
   assert.equal(await page.locator('.equipment-result-card').count(),total);
+  await page.getByRole('textbox',{name:'Search equipment'}).fill('Lynton');
+  await page.getByRole('textbox',{name:'Search equipment'}).fill('');
+  assert.equal(await page.locator('.equipment-result-card').count(),Math.min(12,total));
   await page.getByRole('button',{name:'Reset filters',exact:true}).first().click();
   assert.equal(await page.locator('.equipment-result-card').count(),Math.min(12,total));
  });
