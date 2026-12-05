@@ -317,7 +317,8 @@ test('home machine groups follow published portal classifications and omit priva
     {id:3,title:'Draft',status:'draft',source:'laser_market_form'}
   ]});
   const machines=await homeMachines(service);
-  assert.equal(machines.length,2);
+  // Scheduled imports can become live as time passes; assert this fixture's inventory separately.
+  assert.equal(machines.filter(machine=>machine.id.startsWith('wp-')).length,2);
   assert.equal(machines.find(machine=>machine.id==='wp-1').featured,true);
   assert.equal(machines.find(machine=>machine.id==='wp-2').href,'/inventory/2');
   assert.equal(machines.find(machine=>machine.id==='wp-2').price,null);

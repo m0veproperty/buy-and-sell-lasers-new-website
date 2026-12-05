@@ -1,3 +1,6 @@
+import {Fragment} from 'react';
+import {guideEnhancements} from '@/lib/guide-enhancements';
+import {ArticleFigure,ArticleComparison,ArticleTakeaway,ArticleChecklist} from './ArticleEnhancements';
 import Image from 'next/image';
 import {ArrowUpRight,BookOpen,Headphones} from 'lucide-react';
 import {guides,readingMinutes,articleSchema} from '@/lib/guides';
@@ -9,6 +12,8 @@ import {AuthorBiography} from './AuthorProfile';
 
 export default function GuideExperience({slug}:{slug:string}){
  const guide=guides.find(item=>item.slug===slug)!;
+ const enrichment=guideEnhancements[slug];
+ const middle=Math.floor(guide.sections.length/2);
  const related=[...guides.filter(item=>item.slug!==slug&&item.tag===guide.tag),...guides.filter(item=>item.slug!==slug&&item.tag!==guide.tag)].slice(0,3);
  return <div className="guide-v2 guide-editorial">
   <StructuredData data={articleSchema(guide)}/>
@@ -22,7 +27,7 @@ export default function GuideExperience({slug}:{slug:string}){
   <div className="page-width guide-v2-layout">
    <aside><details className="article-contents" open><summary>On this page</summary><nav aria-label="Article contents">{guide.sections.map(([heading],index)=><a href={`#section-${index}`} key={heading}><span>{String(index+1).padStart(2,'0')}</span>{heading}</a>)}</nav></details><div className="guide-v2-help"><Headphones size={23}/><h2>Looking for equipment?</h2><p>Compare the specification, condition and records of real listings.</p><a href="/shop">Browse equipment <ArrowUpRight size={15}/></a></div></aside>
    <article className="guide-v2-article" aria-label={guide.title}>
-    <div className="article-body">{guide.sections.map(([heading,body],index)=><section id={`section-${index}`} key={heading}><span className="guide-v2-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span><h2>{heading}</h2>{body.split(/\n\n+/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</section>)}</div>
+    <div className="article-body">{guide.sections.map(([heading,body],index)=><Fragment key={heading}><section id={`section-${index}`}><span className="guide-v2-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span><h2>{heading}</h2>{body.split(/\n\n+/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</section>{index===1&&<><ArticleTakeaway data={enrichment}/><ArticleFigure figure={enrichment.figures[0]}/><ArticleComparison data={enrichment}/></>}{index===middle&&<ArticleFigure figure={enrichment.figures[1]}/>}</Fragment>)}</div><ArticleChecklist data={enrichment}/>
     <section className="guide-v2-source" aria-labelledby="article-sources"><BookOpen size={20}/><div><h2 id="article-sources">Sources and further reading</h2><p>Manufacturer material describes product families and may contain marketing claims. Confirm the exact machine and current UK documentation. Equipment purchasing guidance does not replace clinical assessment, operator training or professional advice.</p>{guide.sources.length>0?<ul>{guide.sources.map(id=>editorialSources[id]).filter(Boolean).map(source=><li key={source.url}><a href={source.url}>{source.label}</a></li>)}</ul>:<p>Use the manufacturer’s instructions and service records for the specific machine. <a href="/editorial-policy">Read our editorial approach</a>.</p>}</div></section>
     <AuthorBiography/>
     <section className="guide-v2-related"><h2>Continue reading</h2>{related.map(item=><a href={`/${item.slug}`} key={item.slug}>{item.title}<ArrowUpRight size={15}/></a>)}</section>
