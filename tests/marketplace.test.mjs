@@ -275,34 +275,21 @@ test('only operators can classify WordPress inventory and labels persist',async 
   assert.equal((await db.get('SELECT operator_id FROM wordpress_inventory_labels')).operator_id,operator.user.id);
 });
 
-test('PIN alone opens a separate portal session and three failures lock all sessions',async t=>{
-  const {scryptSync}=await import('node:crypto');
-  const {requirePortalPin,unlockPortal,lockPortal}=await import('../backend/portal-pin.ts');
+test('operator account sessions protect the PIN-free administration portal',async t=>{
   const {db,service}=await setup();
   t.after(()=>db.close());
   const [seller,operator]=await users(service);
   await db.run('INSERT INTO listing_operators VALUES(?)',operator.user.id);
-  for(const key of ['MARKETPLACE_PORTAL_PIN_HASH','MARKETPLACE_PORTAL_OPERATOR_EMAIL']){
-    const previous=process.env[key];
-    t.after(()=>{if(previous===undefined)delete process.env[key];else process.env[key]=previous;});
-  }
-  const salt='0'.repeat(32);
-  process.env.MARKETPLACE_PORTAL_PIN_HASH=salt+':'+scryptSync('123456',salt,64).toString('hex');
-  process.env.MARKETPLACE_PORTAL_OPERATOR_EMAIL=operator.user.email;
-  await assert.rejects(requirePortalPin(service,seller.token),status(428));
-  await assert.rejects(requirePortalPin(service,operator.token),status(428));
-  await assert.rejects(unlockPortal(service,'000000'),status(403));
-  const first=await unlockPortal(service,'123456');
-  assert.equal((await requirePortalPin(service,first)).id,operator.user.id);
-  await lockPortal(service,first);
-  await assert.rejects(requirePortalPin(service,first),status(428));
-  const second=await unlockPortal(service,'123456');
-  await assert.rejects(unlockPortal(service,'000000'),status(403));
-  await assert.rejects(unlockPortal(service,'000000'),status(403));
-  await assert.rejects(unlockPortal(service,'000000'),status(423));
-  await assert.rejects(unlockPortal(service,'123456'),status(423));
-  await assert.rejects(requirePortalPin(service,second),status(423));
-  assert.equal((await service.user(seller.token)).id,seller.user.id);
+  await assert.rejects(service.user(undefined),status(401));
+  const sellerActor=await service.user(seller.token);
+  await assert.rejects(service.requireOperator(sellerActor),status(403));
+  const loggedIn=await service.login({email:operator.user.email,password:'other-test-password'});
+  const actor=await service.user(loggedIn.token);
+  assert.equal(actor.id,operator.user.id);
+  await service.requireOperator(actor);
+  assert.deepEqual(await service.listingsForOperators(actor),[]);
+  await service.logout(loggedIn.token);
+  await assert.rejects(service.user(loggedIn.token),status(401));
 });
 
 test('home machine groups follow published portal classifications and omit private fields',async t=>{

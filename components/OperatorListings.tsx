@@ -40,24 +40,25 @@ const headings:Record<View,{title:string;description:string}>={
 
 export default function OperatorListings(){
   const [result,setResult]=useState<{listings:OperatorListing[];wordpress:Inventory|null;notifications:Notification[];enquiries:ManagedEnquiry[];content:Content}|null>(null);
-  const [view,setView]=useState<View>('inventory');
+  const [view,setView]=useState<View>('pages');
+  const [publicContent,setPublicContent]=useState<Content|null>(null);
+  const [contentError,setContentError]=useState('');
   const [error,setError]=useState('');
-  const [needsPin,setNeedsPin]=useState(false);
-  const [locked,setLocked]=useState(false);
+  const [needsSignIn,setNeedsSignIn]=useState(false);
   const [busy,setBusy]=useState(false);
 
   async function load(signal?:AbortSignal){
     const response=await fetch('/api/marketplace/operator/listings',{cache:'no-store',signal});
     const data=await response.json();
-    if(response.status===428){setResult(null);setNeedsPin(true);return;}
-    if(response.status===423)setLocked(true);
+    if(response.status===401||response.status===403){setResult(null);setNeedsSignIn(true);if(response.status===403)setError('This account does not have operator access.');return;}
     if(!response.ok)throw new Error(data.error);
-    setNeedsPin(false);
+    setNeedsSignIn(false);
     setResult(data);
   }
 
   useEffect(()=>{
     const controller=new AbortController();
+    void fetch('/api/marketplace/site-content',{cache:'no-store',signal:controller.signal}).then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error);setPublicContent(data.content);}).catch(error=>{if(!controller.signal.aborted)setContentError(error.message);});
     void load(controller.signal).catch(error=>{if(!controller.signal.aborted)setError(error.message);});
     return ()=>controller.abort();
   },[]);
@@ -65,30 +66,29 @@ export default function OperatorListings(){
   useEffect(()=>{
     const syncView=()=>{
       const hash=window.location.hash.slice(1);
-      setView(views.includes(hash as View)?hash as View:'inventory');
+      setView(views.includes(hash as View)?hash as View:'pages');
     };
     syncView();
     window.addEventListener('hashchange',syncView);
     return ()=>window.removeEventListener('hashchange',syncView);
   },[]);
 
-  async function unlock(event:FormEvent<HTMLFormElement>){
+  async function signIn(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
     const form=event.currentTarget;
-    const pin=new FormData(form).get('pin');
-    form.reset();
+    const credentials=Object.fromEntries(new FormData(form));
     setError('');
     setBusy(true);
     try{
-      const response=await fetch('/api/marketplace/operator/unlock',{
-        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin})
+      const response=await fetch('/api/marketplace/auth/login',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(credentials)
       });
       const data=await response.json();
-      if(response.status===423)setLocked(true);
       if(!response.ok)throw new Error(data.error);
+      form.reset();
       await load();
     }catch(error){
-      setError(error instanceof Error?error.message:'Unable to unlock the portal.');
+      setError(error instanceof Error?error.message:'Unable to sign in.');
     }finally{
       setBusy(false);
     }
@@ -106,18 +106,20 @@ export default function OperatorListings(){
     }finally{setBusy(false);}
   }
 
-  async function lock(){
+  async function signOut(){
     try{
-      const response=await fetch('/api/marketplace/operator/lock',{method:'POST'});
-      if(!response.ok)throw new Error('Could not lock the portal.');
+      const response=await fetch('/api/marketplace/auth/logout',{method:'POST'});
+      if(!response.ok)throw new Error('Could not sign out.');
       setResult(null);
       setError('');
-      setNeedsPin(true);
+      setNeedsSignIn(true);
     }catch(error){
-      setError(error instanceof Error?error.message:'Could not lock the portal.');
+      setError(error instanceof Error?error.message:'Could not sign out.');
     }
   }
 
+  const publicView=view==='pages'||view==='posts';
+  const content=result?.content??publicContent;
   return <div className="portal">
     <aside className="portal-sidebar">
       <div className="portal-brand"><span><Boxes size={21}/></span><div>Buy &amp; Sell Lasers<small>Administration</small></div></div>
@@ -131,21 +133,23 @@ export default function OperatorListings(){
         <a href="#pages" aria-current={view==='pages'?'page':undefined}><FileText size={17}/> Pages</a>
         <a href="#posts" aria-current={view==='posts'?'page':undefined}><Newspaper size={17}/> Posts</a>
       </nav>
-      {result&&<button className="portal-lock" onClick={lock}>Lock portal</button>}
+      {result&&<button className="portal-lock" onClick={signOut}>Sign out</button>}
       <a className="portal-public" href="/">View public site <ExternalLink size={15}/></a>
     </aside>
     <main id={view} className="portal-main">
       <header className="portal-heading"><h1>{headings[view].title}</h1><p>{headings[view].description}</p></header>
-      {error&&<div className="portal-panel" role="alert">{error}</div>}
-      {needsPin&&!locked&&<section className="portal-panel portal-pin">
-        <h2>Unlock the portal</h2>
-        <p>Enter your six-digit PIN. Three incorrect attempts lock access.</p>
-        <form onSubmit={unlock}>
-          <label>Portal PIN<input name="pin" type="password" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required autoFocus/></label>
-          <button disabled={busy}>Unlock</button>
+      {!publicView&&error&&<div className="portal-panel" role="alert">{error}</div>}
+      {!publicView&&needsSignIn&&<section className="portal-panel portal-pin">
+        <h2>Operator sign-in</h2>
+        <p>Sign in with your existing operator account to manage private records and listings.</p>
+        <form onSubmit={signIn}>
+          <label>Email address<input name="email" type="email" autoComplete="username" maxLength={254} required/></label>
+          <label>Password<input name="password" type="password" autoComplete="current-password" maxLength={128} required/></label>
+          <button disabled={busy}>Sign in</button>
         </form>
       </section>}
-      {!result&&!error&&!needsPin&&!locked&&<p role="status">Loading portal…</p>}
+      {!publicView&&!result&&!error&&!needsSignIn&&<p role="status">Loading portal…</p>}
+      {(view==='pages'||view==='posts')&&(content?<SiteContent content={content} view={view}/>:contentError?<div className="portal-panel" role="alert">{contentError}</div>:<p role="status">Loading website content…</p>)}
       {result&&<>
         {view==='enquiries'&&<PortalEnquiries/>}
         {view==='inventory'&&<><ImportedInventory/><WordPressInventory inventory={result.wordpress}/></>}
@@ -176,7 +180,6 @@ export default function OperatorListings(){
             <p><strong>Subject:</strong> {mail.subject}</p><pre>{mail.body}</pre>
           </details>)}
         </section>}
-        {(view==='pages'||view==='posts')&&<SiteContent content={result.content} view={view}/>}
       </>}
     </main>
   </div>;

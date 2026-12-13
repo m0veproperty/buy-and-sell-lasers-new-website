@@ -6,7 +6,6 @@ import {timingSafeEqual} from 'node:crypto';
 import {sendListingNotifications,retryListingNotifications} from '@/backend/publication-email';
 import {enhanceListingDescription} from '@/backend/listing-copy';
 import {labelWordPressMachine,wordpressInventory} from '@/backend/operator-inventory';
-import {lockPortal,portalSessionSeconds,requirePortalPin,unlockPortal} from '@/backend/portal-pin';
 import {homeMachines} from '@/backend/home-machines';
 import {siteContent} from '@/backend/site-content';
 import sharp from 'sharp';
@@ -17,7 +16,7 @@ import {ApiError,Marketplace} from '@/backend/service';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 const cookieName='laser_session';
-const portalCookie='laser_portal';
+const portalAliasOrigin='https://buy-and-sell-lasers-new-website.vercel.app';
 
 async function bytes(request:Request,max:number) {
   if(Number(request.headers.get('content-length'))>max)throw new ApiError(413,'File or request is too large.');
@@ -55,25 +54,17 @@ async function handle(req:NextRequest,ctx:{params:Promise<{path:string[]}>}){
       // Custom Next servers may normalize req.url to localhost; Host is the browser's destination.
       const host=req.headers.get('host');if(host)requestOrigin.host=host;
       const expected=process.env.APP_ORIGIN||requestOrigin.origin;
-      if(req.headers.get('origin')!==expected)throw new ApiError(403,'Request origin is not allowed.');
+      const origin=req.headers.get('origin');
+      // The named portal alias is allowed only for same-origin operator and sign-in requests.
+      const portalAliasRequest=origin===portalAliasOrigin&&host===new URL(portalAliasOrigin).host
+        &&(path[0]==='operator'||key==='auth/login'||key==='auth/logout');
+      if(origin!==expected&&!portalAliasRequest)throw new ApiError(403,'Request origin is not allowed.');
     }
     const service=new Marketplace(await getStore()),token=req.cookies.get(cookieName)?.value;
-    const portalToken=req.cookies.get(portalCookie)?.value;
+    if(method==='GET'&&key==='site-content')return response({content:await siteContent(service)});
     if(path[0]==='operator'){
-      const options={httpOnly:true,sameSite:'strict' as const,secure:Boolean(process.env.VERCEL)||req.nextUrl.protocol==='https:',path:'/api/marketplace'};
-      if(method==='POST'&&key==='operator/unlock'){
-        const unlocked=await unlockPortal(service,(await json(req)).pin);
-        const res=response({ok:true});
-        res.cookies.set(portalCookie,unlocked,{...options,maxAge:portalSessionSeconds});
-        return res;
-      }
-      if(method==='POST'&&key==='operator/lock'){
-        await lockPortal(service,portalToken);
-        const res=response({ok:true});
-        res.cookies.set(portalCookie,'',{...options,maxAge:0});
-        return res;
-      }
-      const actor=await requirePortalPin(service,portalToken);
+      const actor=await service.user(token);
+      await service.requireOperator(actor);
       if(method==='DELETE'&&path.length===3&&path[1]==='enquiries'){await service.rate('portal-enquiry-write:'+actor.id,100);return response(await deleteEnquiry(service,actor,path[2]));}
       if(method==='GET'&&key==='operator/enquiries')return response({enquiries:await portalEnquiries(service)});
       if(method==='PATCH'&&path.length===3&&path[1]==='enquiries'){await service.rate('portal-enquiry-write:'+actor.id,100);return response(await markEnquiryReplied(service,actor,path[2],await json(req)));}
@@ -107,8 +98,8 @@ async function handle(req:NextRequest,ctx:{params:Promise<{path:string[]}>}){
     if(method==='GET'&&key==='home-machines')return response({machines:await homeMachines(service)});
     if(method==='GET'&&key==='listings')return response({listings:await service.published()});
     if(method==='GET'&&path[0]==='photos'&&path.length===2){let user;try{user=await service.user(token);}catch(e){if(!(e instanceof ApiError&&e.status===401))throw e;}let operatorAccess=false;
-      if(portalToken){
-        try{user=await requirePortalPin(service,portalToken);operatorAccess=true;}catch(e){if(!(e instanceof ApiError))throw e;}
+      if(user){
+        try{await service.requireOperator(user);operatorAccess=true;}catch(e){if(!(e instanceof ApiError&&e.status===403))throw e;}
       }
       const data=await service.photo(path[1],user,operatorAccess);return new NextResponse(new Uint8Array(data),{headers:{'Content-Type':'image/webp','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});}
     if(method==='POST'&&path[0]==='enquiries'&&path.length===2){await service.rate('enquiry-global',100);const data=await json(req);await service.rate('enquiry:'+String(data.email).toLowerCase(),5);return response(/^(import-|wp-|catalog-)/.test(path[1])?await submitManagedEnquiry(service,path[1],data):await service.enquire(path[1],data),201);}
