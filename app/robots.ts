@@ -1,11 +1,9 @@
+import type {MetadataRoute} from 'next';
+import {absoluteUrl} from '@/lib/site';
 
-import type { MetadataRoute } from 'next';
-
-export default function robots(): MetadataRoute.Robots {
+export default function robots():MetadataRoute.Robots{
   return {
-    rules: {
-      userAgent: '*',
-      disallow: '/',
-    },
+    rules:process.env.VERCEL_ENV==='preview'?{userAgent:'*',disallow:'/'}:{userAgent:'*',allow:['/','/api/marketplace/photos/'],disallow:['/account','/portal','/operator','/api/','/homepage-split-preview','/sell-my-laser/']},
+    sitemap:absoluteUrl('/sitemap.xml')
   };
 }
